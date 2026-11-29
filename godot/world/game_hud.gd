@@ -51,9 +51,9 @@ func text(value: String, size: int = 18, color: Color = Color("193d61")) -> Labe
 func menu_button(value: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = value
-	button.custom_minimum_size = Vector2(140,80)
+	button.custom_minimum_size = Vector2(112,68)
 	button.add_theme_font_override("font", font)
-	button.add_theme_font_size_override("font_size", 18)
+	button.add_theme_font_size_override("font_size", 16)
 	button.add_theme_color_override("font_color", Color("193d61"))
 	button.add_theme_stylebox_override("normal", style(Color("f1eee1"), Color("7a959d"), 8))
 	var hover := style(Color("dce7c4"), Color("5b7e8a"), 8)
@@ -94,13 +94,13 @@ func build() -> void:
 	world.status = status
 	left_box.add_child(status)
 
-	var nav := drawer(root, Vector2(390,18))
+	var nav := drawer(root, Vector2(385,18))
 	var nav_box := HBoxContainer.new()
 	nav.add_child(nav_box)
 	for spec in [["✚\n接诊", func(): world.show_hint("接诊模块将在经营界面中开放")], ["⚕\n药房", func(): world.show_hint("药房模块将在经营界面中开放")], ["♟\n员工", func(): world.show_hint("员工模块将在经营界面中开放")], ["¥\n财务", func(): world.show_hint("财务模块将在经营界面中开放")], ["▣\n扩建", open_expansion]]:
 		nav_box.add_child(menu_button(spec[0], spec[1]))
 
-	var right := drawer(root, Vector2(1090,18))
+	var right := drawer(root, Vector2(1060,18))
 	right.custom_minimum_size = Vector2(330,185)
 	var right_box := VBoxContainer.new()
 	right.add_child(right_box)
