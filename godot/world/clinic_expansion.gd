@@ -1,4 +1,4 @@
-extends "res://tests/clinic_neighborhood.gd"
+extends "res://world/clinic_world.gd"
 const FLOOR = preload("res://assets/modular_architecture/FloorTile.glb")
 const WALL = preload("res://assets/modular_architecture/WallSegment.glb")
 const DIRS = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
@@ -14,6 +14,13 @@ var saved_camera: Transform3D
 var marker: MeshInstance3D
 var edges := 0
 var furniture_placement: Node
+var game_hud: Node
+var game_paused := false
+
+func _build_hud() -> void:
+	game_hud = load("res://world/game_hud.gd").new()
+	game_hud.world = self
+	add_child(game_hud)
 
 func obsolete(n: String) -> bool:
 	for prefix in ["FloorTile_Placed", "CeilingTile_Placed", "RoofTile_Placed", "Clinic_SouthWall", "Clinic_WestWall", "Clinic_EastWall", "WallCorner_Placed", "ClinicRoofEdge", "ClinicCeilingTrim"]:
@@ -55,7 +62,7 @@ func _ready() -> void:
 	marker.hide()
 	make_ui()
 	rebuild()
-	status.text += "\nB 扩建地图：点击相邻地块扩建，可逐步撤销"
+	if status: status.tooltip_text = "B：扩建地图；F：家具摆放；Space：跳跃"
 	furniture_placement = load("res://world/furniture_placement.gd").new()
 	add_child(furniture_placement)
 
@@ -199,6 +206,18 @@ func toggle_build() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
+		if game_hud: game_hud.toggle_drawers()
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_P:
+		if game_hud: game_hud.toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE and game_hud and game_hud.paused:
+		game_hud.toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_B:
 		toggle_build()
 		get_viewport().set_input_as_handled()
@@ -206,4 +225,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not building: super._unhandled_input(event)
 
 func _physics_process(delta: float) -> void:
-	if not building: super._physics_process(delta)
+	if not building and not game_paused: super._physics_process(delta)

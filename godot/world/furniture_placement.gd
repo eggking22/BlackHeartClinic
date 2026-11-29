@@ -51,7 +51,7 @@ func _ready() -> void:
 	close.pressed.connect(finish)
 	box.add_child(close)
 	panel.hide()
-	world.status.text += "\nF 家具摆放：0.5 米网格，R 旋转，左键放置"
+	if world.status: world.status.tooltip_text = "B：扩建地图；F：家具摆放；Space：跳跃"
 
 func size_at(item: Dictionary, rotation: int) -> Vector2:
 	return item.size if rotation % 2 == 0 else Vector2(item.size.y,item.size.x)
