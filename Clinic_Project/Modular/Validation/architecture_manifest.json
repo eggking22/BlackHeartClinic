@@ -1,0 +1,639 @@
+{
+  "stage": 1,
+  "wall_height_m": 4.0,
+  "wall_thickness_m": 0.15,
+  "tile_m": 1,
+  "initial_tiles": {
+    "x_min": -3,
+    "x_max": 2,
+    "south_row_min": 0,
+    "south_row_max": 3
+  },
+  "world_limits": {
+    "x_min": -50,
+    "x_max": 49,
+    "south_row_min": 0,
+    "south_row_max": 99
+  },
+  "coordinate_conversion": "Blender (x,y,z) -> Godot (x,z,-y)",
+  "fixed_entry_blender": [
+    1.5,
+    0,
+    0
+  ],
+  "entry_clear_m": [
+    2.2,
+    2.5
+  ],
+  "assets": [
+    {
+      "name": "FloorTile",
+      "grid_span_m": 1,
+      "dimensions_m": [
+        1.0,
+        1.0,
+        0.15000000596046448
+      ],
+      "bounds_blender": [
+        [
+          -0.5,
+          -0.5,
+          -0.15000000596046448
+        ],
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "nodes": [
+        "FloorTile",
+        "FloorTile_Surface"
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "collision_boxes": [
+        {
+          "node": "FloorTile_Surface",
+          "center_blender": [
+            0,
+            0,
+            -0.075
+          ],
+          "size_blender": [
+            1,
+            1,
+            0.15
+          ]
+        }
+      ],
+      "origin": "top surface center; z=0"
+    },
+    {
+      "name": "WallSegment",
+      "grid_span_m": 1,
+      "dimensions_m": [
+        1.0,
+        0.17000000178813934,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          -0.5,
+          -0.019999999552965164,
+          0.0
+        ],
+        [
+          0.5,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallSegment",
+        "WallSegment_Dado",
+        "WallSegment_Green",
+        "WallSegment_Plaster",
+        "WallSegment_Skirting"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": [
+        {
+          "node": "WallSegment",
+          "center_blender": [
+            0.0,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            1.0,
+            0.15,
+            4.0
+          ]
+        }
+      ],
+      "edge_sockets": [
+        [
+          -0.5,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0,
+          0
+        ]
+      ],
+      "outward_normal_blender": [
+        0,
+        1,
+        0
+      ],
+      "trim_start_m": 0.0,
+      "trim_end_m": 0.0
+    },
+    {
+      "name": "WallSegment_StartTrim",
+      "grid_span_m": 1,
+      "dimensions_m": [
+        0.8500000238418579,
+        0.17000000178813934,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          -0.3500000238418579,
+          -0.019999999552965164,
+          0.0
+        ],
+        [
+          0.5,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallSegment_StartTrim",
+        "WallSegment_StartTrim_Dado",
+        "WallSegment_StartTrim_Green",
+        "WallSegment_StartTrim_Plaster",
+        "WallSegment_StartTrim_Skirting"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": [
+        {
+          "node": "WallSegment_StartTrim",
+          "center_blender": [
+            0.07500000000000001,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.85,
+            0.15,
+            4.0
+          ]
+        }
+      ],
+      "edge_sockets": [
+        [
+          -0.5,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0,
+          0
+        ]
+      ],
+      "outward_normal_blender": [
+        0,
+        1,
+        0
+      ],
+      "trim_start_m": 0.15000000000000002,
+      "trim_end_m": 0.0
+    },
+    {
+      "name": "WallSegment_EndTrim",
+      "grid_span_m": 1,
+      "dimensions_m": [
+        0.8500000238418579,
+        0.17000000178813934,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          -0.5,
+          -0.019999999552965164,
+          0.0
+        ],
+        [
+          0.3500000238418579,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallSegment_EndTrim",
+        "WallSegment_EndTrim_Dado",
+        "WallSegment_EndTrim_Green",
+        "WallSegment_EndTrim_Plaster",
+        "WallSegment_EndTrim_Skirting"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": [
+        {
+          "node": "WallSegment_EndTrim",
+          "center_blender": [
+            -0.07500000000000001,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.85,
+            0.15,
+            4.0
+          ]
+        }
+      ],
+      "edge_sockets": [
+        [
+          -0.5,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0,
+          0
+        ]
+      ],
+      "outward_normal_blender": [
+        0,
+        1,
+        0
+      ],
+      "trim_start_m": 0.0,
+      "trim_end_m": 0.15000000000000002
+    },
+    {
+      "name": "WallSegment_BothTrim",
+      "grid_span_m": 1,
+      "dimensions_m": [
+        0.699999988079071,
+        0.17000000178813934,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          -0.3499999940395355,
+          -0.019999999552965164,
+          0.0
+        ],
+        [
+          0.3499999940395355,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallSegment_BothTrim",
+        "WallSegment_BothTrim_Dado",
+        "WallSegment_BothTrim_Green",
+        "WallSegment_BothTrim_Plaster",
+        "WallSegment_BothTrim_Skirting"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": [
+        {
+          "node": "WallSegment_BothTrim",
+          "center_blender": [
+            0.0,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.7,
+            0.15,
+            4.0
+          ]
+        }
+      ],
+      "edge_sockets": [
+        [
+          -0.5,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0,
+          0
+        ]
+      ],
+      "outward_normal_blender": [
+        0,
+        1,
+        0
+      ],
+      "trim_start_m": 0.15000000000000002,
+      "trim_end_m": 0.15000000000000002
+    },
+    {
+      "name": "WallCorner",
+      "grid_span_m": 0,
+      "dimensions_m": [
+        0.15000000596046448,
+        0.15000000596046448,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.15000000596046448,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallCorner",
+        "WallCorner_Lower",
+        "WallCorner_Upper"
+      ],
+      "mesh_count": 2,
+      "triangles": 24,
+      "collision_boxes": [
+        {
+          "node": "WallCorner",
+          "center_blender": [
+            0.075,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.15,
+            0.15,
+            4.0
+          ]
+        }
+      ],
+      "origin": "grid vertex; filler occupies +X,+Y quadrant",
+      "concave_use": "Trim both incident wall ends by 0.15 m before filling the shared outside quadrant."
+    },
+    {
+      "name": "WallWithDoor",
+      "grid_span_m": 3,
+      "dimensions_m": [
+        3.0,
+        0.17000000178813934,
+        4.0
+      ],
+      "bounds_blender": [
+        [
+          -1.5,
+          -0.019999999552965164,
+          0.0
+        ],
+        [
+          1.5,
+          0.15000000596046448,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallWithDoor",
+        "WallWithDoor_DoorSocket",
+        "WallWithDoor_FrameSocket",
+        "WallWithDoor_Left_Dado",
+        "WallWithDoor_Left_Green",
+        "WallWithDoor_Left_Plaster",
+        "WallWithDoor_Left_Skirting",
+        "WallWithDoor_Lintel_Plaster",
+        "WallWithDoor_Right_Dado",
+        "WallWithDoor_Right_Green",
+        "WallWithDoor_Right_Plaster",
+        "WallWithDoor_Right_Skirting"
+      ],
+      "mesh_count": 9,
+      "triangles": 108,
+      "collision_boxes": [
+        {
+          "node": "WallWithDoor_Left",
+          "center_blender": [
+            -1.3399999999999999,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.32000000000000006,
+            0.15,
+            4.0
+          ]
+        },
+        {
+          "node": "WallWithDoor_Right",
+          "center_blender": [
+            1.3399999999999999,
+            0.075,
+            2.0
+          ],
+          "size_blender": [
+            0.32000000000000006,
+            0.15,
+            4.0
+          ]
+        },
+        {
+          "node": "WallWithDoor_Lintel",
+          "center_blender": [
+            0.0,
+            0.075,
+            3.29
+          ],
+          "size_blender": [
+            2.36,
+            0.15,
+            1.42
+          ]
+        }
+      ],
+      "clear_opening_m": [
+        2.2,
+        2.5
+      ],
+      "rough_opening_m": [
+        2.36,
+        2.58
+      ],
+      "edge_sockets": [
+        [
+          -1.5,
+          0,
+          0
+        ],
+        [
+          1.5,
+          0,
+          0
+        ]
+      ],
+      "reserved_edges": 3
+    },
+    {
+      "name": "DoorFrame",
+      "grid_span_m": 3,
+      "dimensions_m": [
+        2.359999895095825,
+        0.1899999976158142,
+        2.5799999237060547
+      ],
+      "bounds_blender": [
+        [
+          -1.1799999475479126,
+          -0.019999995827674866,
+          0.0
+        ],
+        [
+          1.1799999475479126,
+          0.17000000178813934,
+          2.5799999237060547
+        ]
+      ],
+      "nodes": [
+        "DoorFrame",
+        "DoorFrame_Header",
+        "DoorFrame_Left",
+        "DoorFrame_Right"
+      ],
+      "mesh_count": 3,
+      "triangles": 36,
+      "collision_boxes": [
+        {
+          "node": "DoorFrame_Left",
+          "center_blender": [
+            -1.14,
+            0.075,
+            1.25
+          ],
+          "size_blender": [
+            0.08,
+            0.19,
+            2.5
+          ]
+        },
+        {
+          "node": "DoorFrame_Right",
+          "center_blender": [
+            1.14,
+            0.075,
+            1.25
+          ],
+          "size_blender": [
+            0.08,
+            0.19,
+            2.5
+          ]
+        },
+        {
+          "node": "DoorFrame_Header",
+          "center_blender": [
+            0,
+            0.075,
+            2.54
+          ],
+          "size_blender": [
+            2.36,
+            0.19,
+            0.08
+          ]
+        }
+      ],
+      "clear_opening_m": [
+        2.2,
+        2.5
+      ],
+      "snap": "same origin as WallWithDoor"
+    },
+    {
+      "name": "Door",
+      "grid_span_m": 3,
+      "dimensions_m": [
+        2.190000057220459,
+        0.11800000071525574,
+        2.4800000190734863
+      ],
+      "bounds_blender": [
+        [
+          -1.0950000286102295,
+          0.01600000262260437,
+          0.009999990463256836
+        ],
+        [
+          1.0950000286102295,
+          0.1340000033378601,
+          2.490000009536743
+        ]
+      ],
+      "nodes": [
+        "Door",
+        "Door_Hinge_Left",
+        "Door_Left_Glass",
+        "Door_Left_Handle_-1",
+        "Door_Left_Handle_1",
+        "Door_Left_HandlePlate_-1",
+        "Door_Left_HandlePlate_1",
+        "Door_Left_LowerPanel",
+        "Door_Left_Rail_0",
+        "Door_Left_Rail_1",
+        "Door_Left_Rail_2",
+        "Door_Left_Stile_0",
+        "Door_Left_Stile_1",
+        "Door_Hinge_Right",
+        "Door_Right_Glass",
+        "Door_Right_Handle_-1",
+        "Door_Right_Handle_1",
+        "Door_Right_HandlePlate_-1",
+        "Door_Right_HandlePlate_1",
+        "Door_Right_LowerPanel",
+        "Door_Right_Rail_0",
+        "Door_Right_Rail_1",
+        "Door_Right_Rail_2",
+        "Door_Right_Stile_0",
+        "Door_Right_Stile_1"
+      ],
+      "mesh_count": 22,
+      "triangles": 904,
+      "collision_boxes": [
+        {
+          "node": "Door_LeafCollision_Left",
+          "parent": "Door_Hinge_Left",
+          "center_blender": [
+            0.54375,
+            0,
+            1.24
+          ],
+          "size_blender": [
+            1.0875,
+            0.045,
+            2.48
+          ]
+        },
+        {
+          "node": "Door_LeafCollision_Right",
+          "parent": "Door_Hinge_Right",
+          "center_blender": [
+            -0.54375,
+            0,
+            1.24
+          ],
+          "size_blender": [
+            1.0875,
+            0.045,
+            2.48
+          ]
+        }
+      ],
+      "hinges": [
+        "Door_Hinge_Left",
+        "Door_Hinge_Right"
+      ],
+      "clearance_m": {
+        "floor": 0.01,
+        "top": 0.01,
+        "jamb": 0.005,
+        "center": 0.015
+      },
+      "snap": "same origin as WallWithDoor; two independently hinged leaves"
+    }
+  ]
+}

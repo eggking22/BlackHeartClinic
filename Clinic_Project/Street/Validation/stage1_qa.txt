@@ -1,0 +1,14 @@
+PASS RoadSegment: native blend, applied transforms, local origin, names, embedded GLB textures
+PASS SidewalkTile: native blend, applied transforms, local origin, names, embedded GLB textures
+PASS CurbStone: native blend, applied transforms, local origin, names, embedded GLB textures
+PASS RoadMarking: native blend, applied transforms, local origin, names, embedded GLB textures
+PASS RoadWear: native blend, applied transforms, local origin, names, embedded GLB textures
+PASS Asphalt.png: repeatable texture borders
+PASS Curb.png: repeatable texture borders
+PASS Paving.png: repeatable texture borders
+PASS road: 60 m long, 6 m wide, surface 0.15 m below sidewalks
+PASS sidewalks: two 60 x 2 m paved strips; 240 reusable tiles
+PASS curbs: 120 aligned 1 m sections, top 0.01 m above pavement
+PASS module joints: no longitudinal gaps; shared top levels
+PASS existing clinic entrance anchor preserved at (1.5,0,0)
+PASS base street remains independently editable

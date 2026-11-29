@@ -1,0 +1,5 @@
+PASS MedicineCabinet: standalone blend, local origin, node hierarchy, packed textures
+PASS DoctorDesk: standalone blend, local origin, node hierarchy, packed textures
+PASS DoctorChair: standalone blend, local origin, node hierarchy, packed textures
+PASS PatientChair: standalone blend, local origin, node hierarchy, packed textures
+PASS Clinic_Main: single assembly scene with Room and four furniture roots

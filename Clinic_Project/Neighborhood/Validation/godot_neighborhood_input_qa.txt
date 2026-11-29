@@ -1,0 +1,7 @@
+Godot 4.7.2-stable (official)
+PASS Input smoke test uses actual window/rendering backend
+PASS W input drives playable first-person movement loop (z=1.070, mode=2)
+PASS W input and gravity cross road, climb curb and reach opposite buildings
+PASS S input and gravity return to clinic-side sidewalk without jump or reset
+PASS Mouse input controls yaw and pitch (change=-0.080, 0.040)
+PASS Esc input releases mouse capture

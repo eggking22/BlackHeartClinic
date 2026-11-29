@@ -1,0 +1,4522 @@
+{
+  "stage": 1,
+  "length_m": 60,
+  "road_width_m": 6,
+  "sidewalk_width_m": 2,
+  "road_surface_z": -0.15,
+  "sidewalk_surface_z": 0,
+  "curb_top_z": 0.01,
+  "north": "Blender +Y / Godot -Z",
+  "zones_blender_y": {
+    "near_sidewalk": [
+      0.15,
+      2.15
+    ],
+    "road": [
+      2.15,
+      8.15
+    ],
+    "far_sidewalk": [
+      8.15,
+      10.15
+    ]
+  },
+  "clinic_entry_blender": [
+    1.5,
+    0,
+    0
+  ],
+  "clinic_interface_reserved_y": [
+    0,
+    0.15
+  ],
+  "walkable_zone_for_stage5": {
+    "x": [
+      -30,
+      30
+    ],
+    "y": [
+      0.15,
+      2.15
+    ]
+  },
+  "future_player_barriers": [
+    {
+      "name": "NoRoadEntry",
+      "center": [
+        0,
+        2.15,
+        2
+      ],
+      "size": [
+        60,
+        0.1,
+        4
+      ]
+    },
+    {
+      "name": "WestLimit",
+      "center": [
+        -30,
+        1.15,
+        2
+      ],
+      "size": [
+        0.1,
+        2,
+        4
+      ]
+    },
+    {
+      "name": "EastLimit",
+      "center": [
+        30,
+        1.15,
+        2
+      ],
+      "size": [
+        0.1,
+        2,
+        4
+      ]
+    }
+  ],
+  "collision_boxes": [
+    {
+      "name": "NearSidewalk",
+      "center": [
+        0,
+        1.15,
+        -0.075
+      ],
+      "size": [
+        60,
+        2,
+        0.15
+      ]
+    },
+    {
+      "name": "FarSidewalk",
+      "center": [
+        0,
+        9.15,
+        -0.075
+      ],
+      "size": [
+        60,
+        2,
+        0.15
+      ]
+    },
+    {
+      "name": "Road",
+      "center": [
+        0,
+        5.15,
+        -0.225
+      ],
+      "size": [
+        60,
+        6,
+        0.15
+      ]
+    },
+    {
+      "name": "NearCurb",
+      "center": [
+        0,
+        2.075,
+        -0.07
+      ],
+      "size": [
+        60,
+        0.15,
+        0.16
+      ]
+    },
+    {
+      "name": "FarCurb",
+      "center": [
+        0,
+        8.225,
+        -0.07
+      ],
+      "size": [
+        60,
+        0.15,
+        0.16
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "name": "RoadSegment",
+      "dimensions_m": [
+        2.0,
+        6.0,
+        0.15000000596046448
+      ],
+      "bounds_local": [
+        [
+          -1.0,
+          -3.0,
+          -0.15000000596046448
+        ],
+        [
+          1.0,
+          3.0,
+          0.0
+        ]
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "nodes": [
+        "RoadSegment",
+        "RoadSegment_Surface"
+      ],
+      "origin": "top center",
+      "collision_box": {
+        "center": [
+          0,
+          0,
+          -0.075
+        ],
+        "size": [
+          2,
+          6,
+          0.15
+        ]
+      },
+      "grid_span": [
+        2,
+        6
+      ]
+    },
+    {
+      "name": "SidewalkTile",
+      "dimensions_m": [
+        1.0,
+        1.0,
+        0.15000000596046448
+      ],
+      "bounds_local": [
+        [
+          -0.5,
+          -0.5,
+          -0.15000000596046448
+        ],
+        [
+          0.5,
+          0.5,
+          0.0
+        ]
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "nodes": [
+        "SidewalkTile",
+        "SidewalkTile_Paving"
+      ],
+      "origin": "top center",
+      "collision_box": {
+        "center": [
+          0,
+          0,
+          -0.075
+        ],
+        "size": [
+          1,
+          1,
+          0.15
+        ]
+      },
+      "grid_span": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "CurbStone",
+      "dimensions_m": [
+        1.0,
+        0.15000000596046448,
+        0.1599999964237213
+      ],
+      "bounds_local": [
+        [
+          -0.5,
+          -0.07500000298023224,
+          0.0
+        ],
+        [
+          0.5,
+          0.07500000298023224,
+          0.1599999964237213
+        ]
+      ],
+      "mesh_count": 1,
+      "triangles": 44,
+      "nodes": [
+        "CurbStone",
+        "CurbStone_Block"
+      ],
+      "origin": "bottom center",
+      "collision_box": {
+        "center": [
+          0,
+          0,
+          0.08
+        ],
+        "size": [
+          1,
+          0.15,
+          0.16
+        ]
+      },
+      "grid_span": [
+        1,
+        0.15
+      ]
+    },
+    {
+      "name": "RoadMarking",
+      "dimensions_m": [
+        1.5,
+        0.07999999821186066,
+        0.0020000000949949026
+      ],
+      "bounds_local": [
+        [
+          -0.75,
+          -0.03999999910593033,
+          0.0
+        ],
+        [
+          0.75,
+          0.03999999910593033,
+          0.0020000000949949026
+        ]
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "nodes": [
+        "RoadMarking",
+        "RoadMarking_Paint_0",
+        "RoadMarking_Paint_1",
+        "RoadMarking_Paint_2",
+        "RoadMarking_Paint_3"
+      ],
+      "origin": "road surface center",
+      "collision_box": null
+    },
+    {
+      "name": "RoadWear",
+      "dimensions_m": [
+        1.9028155207633972,
+        1.3842127919197083,
+        0.0004999999655410647
+      ],
+      "bounds_local": [
+        [
+          -0.9518454074859619,
+          -0.6538805961608887,
+          0.0010000000474974513
+        ],
+        [
+          0.9509701132774353,
+          0.7303321957588196,
+          0.001500000013038516
+        ]
+      ],
+      "mesh_count": 8,
+      "triangles": 18,
+      "nodes": [
+        "RoadWear",
+        "RoadWear_Crack_0_0",
+        "RoadWear_Crack_0_1",
+        "RoadWear_Crack_0_2",
+        "RoadWear_Crack_0_3",
+        "RoadWear_Crack_1_0",
+        "RoadWear_Crack_1_1",
+        "RoadWear_Crack_2_0",
+        "RoadWear_Repair"
+      ],
+      "origin": "road surface",
+      "collision_box": null,
+      "purpose": "sparse repair and hairline cracks; not repeated on every road segment"
+    }
+  ],
+  "instances": [
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_000",
+      "position_blender": [
+        -29,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_001",
+      "position_blender": [
+        -27,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_002",
+      "position_blender": [
+        -25,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_003",
+      "position_blender": [
+        -23,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_004",
+      "position_blender": [
+        -21,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_005",
+      "position_blender": [
+        -19,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_006",
+      "position_blender": [
+        -17,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_007",
+      "position_blender": [
+        -15,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_008",
+      "position_blender": [
+        -13,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_009",
+      "position_blender": [
+        -11,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_010",
+      "position_blender": [
+        -9,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_011",
+      "position_blender": [
+        -7,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_012",
+      "position_blender": [
+        -5,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_013",
+      "position_blender": [
+        -3,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_014",
+      "position_blender": [
+        -1,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_015",
+      "position_blender": [
+        1,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_016",
+      "position_blender": [
+        3,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_017",
+      "position_blender": [
+        5,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_018",
+      "position_blender": [
+        7,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_019",
+      "position_blender": [
+        9,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_020",
+      "position_blender": [
+        11,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_021",
+      "position_blender": [
+        13,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_022",
+      "position_blender": [
+        15,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_023",
+      "position_blender": [
+        17,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_024",
+      "position_blender": [
+        19,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_025",
+      "position_blender": [
+        21,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_026",
+      "position_blender": [
+        23,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_027",
+      "position_blender": [
+        25,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_028",
+      "position_blender": [
+        27,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadSegment",
+      "node": "RoadSegment_029",
+      "position_blender": [
+        29,
+        5.15,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_000",
+      "position_blender": [
+        -29.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_001",
+      "position_blender": [
+        -29.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_002",
+      "position_blender": [
+        -29.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_003",
+      "position_blender": [
+        -29.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_000",
+      "position_blender": [
+        -29.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_001",
+      "position_blender": [
+        -29.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_004",
+      "position_blender": [
+        -28.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_005",
+      "position_blender": [
+        -28.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_006",
+      "position_blender": [
+        -28.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_007",
+      "position_blender": [
+        -28.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_002",
+      "position_blender": [
+        -28.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_003",
+      "position_blender": [
+        -28.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_008",
+      "position_blender": [
+        -27.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_009",
+      "position_blender": [
+        -27.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_010",
+      "position_blender": [
+        -27.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_011",
+      "position_blender": [
+        -27.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_004",
+      "position_blender": [
+        -27.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_005",
+      "position_blender": [
+        -27.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_012",
+      "position_blender": [
+        -26.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_013",
+      "position_blender": [
+        -26.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_014",
+      "position_blender": [
+        -26.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_015",
+      "position_blender": [
+        -26.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_006",
+      "position_blender": [
+        -26.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_007",
+      "position_blender": [
+        -26.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_016",
+      "position_blender": [
+        -25.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_017",
+      "position_blender": [
+        -25.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_018",
+      "position_blender": [
+        -25.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_019",
+      "position_blender": [
+        -25.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_008",
+      "position_blender": [
+        -25.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_009",
+      "position_blender": [
+        -25.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_020",
+      "position_blender": [
+        -24.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_021",
+      "position_blender": [
+        -24.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_022",
+      "position_blender": [
+        -24.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_023",
+      "position_blender": [
+        -24.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_010",
+      "position_blender": [
+        -24.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_011",
+      "position_blender": [
+        -24.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_024",
+      "position_blender": [
+        -23.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_025",
+      "position_blender": [
+        -23.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_026",
+      "position_blender": [
+        -23.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_027",
+      "position_blender": [
+        -23.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_012",
+      "position_blender": [
+        -23.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_013",
+      "position_blender": [
+        -23.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_028",
+      "position_blender": [
+        -22.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_029",
+      "position_blender": [
+        -22.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_030",
+      "position_blender": [
+        -22.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_031",
+      "position_blender": [
+        -22.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_014",
+      "position_blender": [
+        -22.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_015",
+      "position_blender": [
+        -22.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_032",
+      "position_blender": [
+        -21.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_033",
+      "position_blender": [
+        -21.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_034",
+      "position_blender": [
+        -21.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_035",
+      "position_blender": [
+        -21.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_016",
+      "position_blender": [
+        -21.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_017",
+      "position_blender": [
+        -21.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_036",
+      "position_blender": [
+        -20.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_037",
+      "position_blender": [
+        -20.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_038",
+      "position_blender": [
+        -20.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_039",
+      "position_blender": [
+        -20.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_018",
+      "position_blender": [
+        -20.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_019",
+      "position_blender": [
+        -20.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_040",
+      "position_blender": [
+        -19.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_041",
+      "position_blender": [
+        -19.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_042",
+      "position_blender": [
+        -19.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_043",
+      "position_blender": [
+        -19.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_020",
+      "position_blender": [
+        -19.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_021",
+      "position_blender": [
+        -19.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_044",
+      "position_blender": [
+        -18.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_045",
+      "position_blender": [
+        -18.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_046",
+      "position_blender": [
+        -18.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_047",
+      "position_blender": [
+        -18.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_022",
+      "position_blender": [
+        -18.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_023",
+      "position_blender": [
+        -18.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_048",
+      "position_blender": [
+        -17.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_049",
+      "position_blender": [
+        -17.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_050",
+      "position_blender": [
+        -17.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_051",
+      "position_blender": [
+        -17.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_024",
+      "position_blender": [
+        -17.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_025",
+      "position_blender": [
+        -17.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_052",
+      "position_blender": [
+        -16.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_053",
+      "position_blender": [
+        -16.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_054",
+      "position_blender": [
+        -16.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_055",
+      "position_blender": [
+        -16.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_026",
+      "position_blender": [
+        -16.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_027",
+      "position_blender": [
+        -16.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_056",
+      "position_blender": [
+        -15.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_057",
+      "position_blender": [
+        -15.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_058",
+      "position_blender": [
+        -15.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_059",
+      "position_blender": [
+        -15.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_028",
+      "position_blender": [
+        -15.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_029",
+      "position_blender": [
+        -15.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_060",
+      "position_blender": [
+        -14.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_061",
+      "position_blender": [
+        -14.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_062",
+      "position_blender": [
+        -14.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_063",
+      "position_blender": [
+        -14.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_030",
+      "position_blender": [
+        -14.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_031",
+      "position_blender": [
+        -14.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_064",
+      "position_blender": [
+        -13.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_065",
+      "position_blender": [
+        -13.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_066",
+      "position_blender": [
+        -13.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_067",
+      "position_blender": [
+        -13.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_032",
+      "position_blender": [
+        -13.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_033",
+      "position_blender": [
+        -13.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_068",
+      "position_blender": [
+        -12.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_069",
+      "position_blender": [
+        -12.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_070",
+      "position_blender": [
+        -12.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_071",
+      "position_blender": [
+        -12.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_034",
+      "position_blender": [
+        -12.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_035",
+      "position_blender": [
+        -12.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_072",
+      "position_blender": [
+        -11.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_073",
+      "position_blender": [
+        -11.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_074",
+      "position_blender": [
+        -11.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_075",
+      "position_blender": [
+        -11.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_036",
+      "position_blender": [
+        -11.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_037",
+      "position_blender": [
+        -11.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_076",
+      "position_blender": [
+        -10.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_077",
+      "position_blender": [
+        -10.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_078",
+      "position_blender": [
+        -10.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_079",
+      "position_blender": [
+        -10.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_038",
+      "position_blender": [
+        -10.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_039",
+      "position_blender": [
+        -10.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_080",
+      "position_blender": [
+        -9.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_081",
+      "position_blender": [
+        -9.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_082",
+      "position_blender": [
+        -9.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_083",
+      "position_blender": [
+        -9.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_040",
+      "position_blender": [
+        -9.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_041",
+      "position_blender": [
+        -9.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_084",
+      "position_blender": [
+        -8.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_085",
+      "position_blender": [
+        -8.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_086",
+      "position_blender": [
+        -8.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_087",
+      "position_blender": [
+        -8.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_042",
+      "position_blender": [
+        -8.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_043",
+      "position_blender": [
+        -8.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_088",
+      "position_blender": [
+        -7.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_089",
+      "position_blender": [
+        -7.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_090",
+      "position_blender": [
+        -7.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_091",
+      "position_blender": [
+        -7.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_044",
+      "position_blender": [
+        -7.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_045",
+      "position_blender": [
+        -7.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_092",
+      "position_blender": [
+        -6.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_093",
+      "position_blender": [
+        -6.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_094",
+      "position_blender": [
+        -6.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_095",
+      "position_blender": [
+        -6.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_046",
+      "position_blender": [
+        -6.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_047",
+      "position_blender": [
+        -6.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_096",
+      "position_blender": [
+        -5.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_097",
+      "position_blender": [
+        -5.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_098",
+      "position_blender": [
+        -5.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_099",
+      "position_blender": [
+        -5.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_048",
+      "position_blender": [
+        -5.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_049",
+      "position_blender": [
+        -5.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_100",
+      "position_blender": [
+        -4.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_101",
+      "position_blender": [
+        -4.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_102",
+      "position_blender": [
+        -4.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_103",
+      "position_blender": [
+        -4.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_050",
+      "position_blender": [
+        -4.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_051",
+      "position_blender": [
+        -4.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_104",
+      "position_blender": [
+        -3.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_105",
+      "position_blender": [
+        -3.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_106",
+      "position_blender": [
+        -3.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_107",
+      "position_blender": [
+        -3.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_052",
+      "position_blender": [
+        -3.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_053",
+      "position_blender": [
+        -3.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_108",
+      "position_blender": [
+        -2.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_109",
+      "position_blender": [
+        -2.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_110",
+      "position_blender": [
+        -2.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_111",
+      "position_blender": [
+        -2.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_054",
+      "position_blender": [
+        -2.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_055",
+      "position_blender": [
+        -2.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_112",
+      "position_blender": [
+        -1.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_113",
+      "position_blender": [
+        -1.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_114",
+      "position_blender": [
+        -1.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_115",
+      "position_blender": [
+        -1.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_056",
+      "position_blender": [
+        -1.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_057",
+      "position_blender": [
+        -1.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_116",
+      "position_blender": [
+        -0.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_117",
+      "position_blender": [
+        -0.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_118",
+      "position_blender": [
+        -0.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_119",
+      "position_blender": [
+        -0.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_058",
+      "position_blender": [
+        -0.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_059",
+      "position_blender": [
+        -0.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_120",
+      "position_blender": [
+        0.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_121",
+      "position_blender": [
+        0.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_122",
+      "position_blender": [
+        0.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_123",
+      "position_blender": [
+        0.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_060",
+      "position_blender": [
+        0.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_061",
+      "position_blender": [
+        0.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_124",
+      "position_blender": [
+        1.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_125",
+      "position_blender": [
+        1.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_126",
+      "position_blender": [
+        1.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_127",
+      "position_blender": [
+        1.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_062",
+      "position_blender": [
+        1.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_063",
+      "position_blender": [
+        1.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_128",
+      "position_blender": [
+        2.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_129",
+      "position_blender": [
+        2.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_130",
+      "position_blender": [
+        2.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_131",
+      "position_blender": [
+        2.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_064",
+      "position_blender": [
+        2.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_065",
+      "position_blender": [
+        2.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_132",
+      "position_blender": [
+        3.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_133",
+      "position_blender": [
+        3.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_134",
+      "position_blender": [
+        3.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_135",
+      "position_blender": [
+        3.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_066",
+      "position_blender": [
+        3.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_067",
+      "position_blender": [
+        3.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_136",
+      "position_blender": [
+        4.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_137",
+      "position_blender": [
+        4.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_138",
+      "position_blender": [
+        4.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_139",
+      "position_blender": [
+        4.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_068",
+      "position_blender": [
+        4.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_069",
+      "position_blender": [
+        4.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_140",
+      "position_blender": [
+        5.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_141",
+      "position_blender": [
+        5.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_142",
+      "position_blender": [
+        5.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_143",
+      "position_blender": [
+        5.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_070",
+      "position_blender": [
+        5.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_071",
+      "position_blender": [
+        5.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_144",
+      "position_blender": [
+        6.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_145",
+      "position_blender": [
+        6.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_146",
+      "position_blender": [
+        6.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_147",
+      "position_blender": [
+        6.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_072",
+      "position_blender": [
+        6.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_073",
+      "position_blender": [
+        6.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_148",
+      "position_blender": [
+        7.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_149",
+      "position_blender": [
+        7.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_150",
+      "position_blender": [
+        7.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_151",
+      "position_blender": [
+        7.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_074",
+      "position_blender": [
+        7.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_075",
+      "position_blender": [
+        7.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_152",
+      "position_blender": [
+        8.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_153",
+      "position_blender": [
+        8.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_154",
+      "position_blender": [
+        8.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_155",
+      "position_blender": [
+        8.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_076",
+      "position_blender": [
+        8.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_077",
+      "position_blender": [
+        8.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_156",
+      "position_blender": [
+        9.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_157",
+      "position_blender": [
+        9.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_158",
+      "position_blender": [
+        9.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_159",
+      "position_blender": [
+        9.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_078",
+      "position_blender": [
+        9.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_079",
+      "position_blender": [
+        9.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_160",
+      "position_blender": [
+        10.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_161",
+      "position_blender": [
+        10.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_162",
+      "position_blender": [
+        10.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_163",
+      "position_blender": [
+        10.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_080",
+      "position_blender": [
+        10.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_081",
+      "position_blender": [
+        10.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_164",
+      "position_blender": [
+        11.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_165",
+      "position_blender": [
+        11.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_166",
+      "position_blender": [
+        11.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_167",
+      "position_blender": [
+        11.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_082",
+      "position_blender": [
+        11.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_083",
+      "position_blender": [
+        11.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_168",
+      "position_blender": [
+        12.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_169",
+      "position_blender": [
+        12.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_170",
+      "position_blender": [
+        12.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_171",
+      "position_blender": [
+        12.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_084",
+      "position_blender": [
+        12.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_085",
+      "position_blender": [
+        12.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_172",
+      "position_blender": [
+        13.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_173",
+      "position_blender": [
+        13.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_174",
+      "position_blender": [
+        13.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_175",
+      "position_blender": [
+        13.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_086",
+      "position_blender": [
+        13.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_087",
+      "position_blender": [
+        13.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_176",
+      "position_blender": [
+        14.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_177",
+      "position_blender": [
+        14.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_178",
+      "position_blender": [
+        14.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_179",
+      "position_blender": [
+        14.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_088",
+      "position_blender": [
+        14.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_089",
+      "position_blender": [
+        14.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_180",
+      "position_blender": [
+        15.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_181",
+      "position_blender": [
+        15.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_182",
+      "position_blender": [
+        15.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_183",
+      "position_blender": [
+        15.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_090",
+      "position_blender": [
+        15.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_091",
+      "position_blender": [
+        15.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_184",
+      "position_blender": [
+        16.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_185",
+      "position_blender": [
+        16.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_186",
+      "position_blender": [
+        16.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_187",
+      "position_blender": [
+        16.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_092",
+      "position_blender": [
+        16.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_093",
+      "position_blender": [
+        16.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_188",
+      "position_blender": [
+        17.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_189",
+      "position_blender": [
+        17.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_190",
+      "position_blender": [
+        17.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_191",
+      "position_blender": [
+        17.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_094",
+      "position_blender": [
+        17.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_095",
+      "position_blender": [
+        17.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_192",
+      "position_blender": [
+        18.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_193",
+      "position_blender": [
+        18.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_194",
+      "position_blender": [
+        18.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_195",
+      "position_blender": [
+        18.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_096",
+      "position_blender": [
+        18.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_097",
+      "position_blender": [
+        18.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_196",
+      "position_blender": [
+        19.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_197",
+      "position_blender": [
+        19.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_198",
+      "position_blender": [
+        19.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_199",
+      "position_blender": [
+        19.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_098",
+      "position_blender": [
+        19.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_099",
+      "position_blender": [
+        19.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_200",
+      "position_blender": [
+        20.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_201",
+      "position_blender": [
+        20.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_202",
+      "position_blender": [
+        20.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_203",
+      "position_blender": [
+        20.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_100",
+      "position_blender": [
+        20.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_101",
+      "position_blender": [
+        20.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_204",
+      "position_blender": [
+        21.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_205",
+      "position_blender": [
+        21.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_206",
+      "position_blender": [
+        21.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_207",
+      "position_blender": [
+        21.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_102",
+      "position_blender": [
+        21.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_103",
+      "position_blender": [
+        21.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_208",
+      "position_blender": [
+        22.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_209",
+      "position_blender": [
+        22.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_210",
+      "position_blender": [
+        22.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_211",
+      "position_blender": [
+        22.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_104",
+      "position_blender": [
+        22.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_105",
+      "position_blender": [
+        22.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_212",
+      "position_blender": [
+        23.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_213",
+      "position_blender": [
+        23.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_214",
+      "position_blender": [
+        23.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_215",
+      "position_blender": [
+        23.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_106",
+      "position_blender": [
+        23.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_107",
+      "position_blender": [
+        23.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_216",
+      "position_blender": [
+        24.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_217",
+      "position_blender": [
+        24.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_218",
+      "position_blender": [
+        24.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_219",
+      "position_blender": [
+        24.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_108",
+      "position_blender": [
+        24.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_109",
+      "position_blender": [
+        24.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_220",
+      "position_blender": [
+        25.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_221",
+      "position_blender": [
+        25.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_222",
+      "position_blender": [
+        25.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_223",
+      "position_blender": [
+        25.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_110",
+      "position_blender": [
+        25.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_111",
+      "position_blender": [
+        25.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_224",
+      "position_blender": [
+        26.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_225",
+      "position_blender": [
+        26.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_226",
+      "position_blender": [
+        26.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_227",
+      "position_blender": [
+        26.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_112",
+      "position_blender": [
+        26.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_113",
+      "position_blender": [
+        26.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_228",
+      "position_blender": [
+        27.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_229",
+      "position_blender": [
+        27.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_230",
+      "position_blender": [
+        27.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_231",
+      "position_blender": [
+        27.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_114",
+      "position_blender": [
+        27.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_115",
+      "position_blender": [
+        27.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_232",
+      "position_blender": [
+        28.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_233",
+      "position_blender": [
+        28.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_234",
+      "position_blender": [
+        28.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_235",
+      "position_blender": [
+        28.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_116",
+      "position_blender": [
+        28.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_117",
+      "position_blender": [
+        28.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_236",
+      "position_blender": [
+        29.5,
+        0.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_237",
+      "position_blender": [
+        29.5,
+        1.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_238",
+      "position_blender": [
+        29.5,
+        8.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SidewalkTile",
+      "node": "SidewalkTile_239",
+      "position_blender": [
+        29.5,
+        9.65,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_118",
+      "position_blender": [
+        29.5,
+        2.075,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CurbStone",
+      "node": "CurbStone_119",
+      "position_blender": [
+        29.5,
+        8.225,
+        -0.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_000",
+      "position_blender": [
+        -28.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_001",
+      "position_blender": [
+        -25.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_002",
+      "position_blender": [
+        -22.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_003",
+      "position_blender": [
+        -19.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_004",
+      "position_blender": [
+        -16.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_005",
+      "position_blender": [
+        -13.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_006",
+      "position_blender": [
+        -10.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_007",
+      "position_blender": [
+        -7.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_008",
+      "position_blender": [
+        -4.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_009",
+      "position_blender": [
+        -1.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_010",
+      "position_blender": [
+        1.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_011",
+      "position_blender": [
+        4.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_012",
+      "position_blender": [
+        7.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_013",
+      "position_blender": [
+        10.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_014",
+      "position_blender": [
+        13.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_015",
+      "position_blender": [
+        16.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_016",
+      "position_blender": [
+        19.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_017",
+      "position_blender": [
+        22.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_018",
+      "position_blender": [
+        25.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadMarking",
+      "node": "RoadMarking_019",
+      "position_blender": [
+        28.5,
+        5.15,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_000",
+      "position_blender": [
+        -24,
+        6.8,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_001",
+      "position_blender": [
+        -16,
+        3.6,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_002",
+      "position_blender": [
+        -7,
+        3.3,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_003",
+      "position_blender": [
+        2.7,
+        7.1,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_004",
+      "position_blender": [
+        8,
+        3.9,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_005",
+      "position_blender": [
+        18,
+        6.5,
+        -0.148
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoadWear",
+      "node": "RoadWear_006",
+      "position_blender": [
+        26,
+        3.4,
+        -0.148
+      ],
+      "rotation_z": 0
+    }
+  ],
+  "notes": "Base street only. Collision/barrier data is provided for stage 5, not yet connected to player gameplay."
+}

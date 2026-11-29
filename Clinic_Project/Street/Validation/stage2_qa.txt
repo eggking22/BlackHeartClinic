@@ -1,0 +1,6 @@
+PASS GroceryStoreFacade: 6 x 5 x 3.8 m, closed door, shallow display, complete blocker metadata, portable GLB
+PASS RestaurantFacade: 6 x 5 x 4.4 m, closed door, shallow display, complete blocker metadata, portable GLB
+PASS BarberShopFacade: 6 x 5 x 4.05 m, closed door, shallow display, complete blocker metadata, portable GLB
+PASS assembly: three adjacent distinct shops, frontage -9..9 m, facade line Y=10.15
+PASS assembly: 60 m street retained, clinic entrance anchor unchanged
+PASS scope: no enterable shop interiors, street-prop batch or replacement clinic

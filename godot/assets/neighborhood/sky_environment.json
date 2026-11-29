@@ -1,0 +1,25 @@
+{
+  "sky_top_color": [
+    0.24,
+    0.4,
+    0.58
+  ],
+  "sky_horizon_color": [
+    0.64,
+    0.69,
+    0.68
+  ],
+  "ground_bottom_color": [
+    0.3,
+    0.31,
+    0.25
+  ],
+  "ground_horizon_color": [
+    0.64,
+    0.69,
+    0.68
+  ],
+  "sky_curve": 0.2,
+  "energy_multiplier": 0.65,
+  "godot_target": "WorldEnvironment + ProceduralSkyMaterial in milestone 3; not embedded in GLB"
+}

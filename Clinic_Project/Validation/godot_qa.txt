@@ -1,0 +1,13 @@
+Godot 4.7.2-stable (official)
+PASS Independent ceiling survives GLB import
+PASS Player rests on floor at y=0
+PASS East wall blocks player
+PASS West wall blocks player
+PASS South wall blocks player
+PASS North solid wall blocks player
+PASS 0.50 m player capsule passes through north-right doorway
+PASS Widened doorway side -1.0 passes player capsule
+PASS Widened doorway side 1.0 passes player capsule
+PASS Ceiling collision limits capsule height
+PASS Reserved doctor-chair rear clearance >= 1.0 m
+PASS Reserved main aisle >= 1.2 m

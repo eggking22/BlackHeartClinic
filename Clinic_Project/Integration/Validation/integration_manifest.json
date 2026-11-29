@@ -1,0 +1,3531 @@
+{
+  "milestone": 1,
+  "room_m": [
+    6,
+    4,
+    4
+  ],
+  "street_length_m": 60,
+  "entry_blender": [
+    1.5,
+    0,
+    0
+  ],
+  "door_clear_m": [
+    2.2,
+    2.5
+  ],
+  "ceiling_underside_m": 4,
+  "awning_min_clearance_m": 2.702709884643555,
+  "doctor_rear_collision_clearance_m": 1.0699999999999998,
+  "east_main_aisle_m": 2.78,
+  "assets": [
+    {
+      "name": "WallWithWindow",
+      "dimensions_m": [
+        3.0,
+        0.33000002056360245,
+        4.0
+      ],
+      "bounds_local": [
+        [
+          -1.5,
+          -0.0650000050663948,
+          0.0
+        ],
+        [
+          1.5,
+          0.26500001549720764,
+          4.0
+        ]
+      ],
+      "nodes": [
+        "WallWithWindow",
+        "WallWithWindow_BelowSill",
+        "WallWithWindow_FrameRail",
+        "WallWithWindow_FrameRail.001",
+        "WallWithWindow_Glass",
+        "WallWithWindow_InteriorTrim",
+        "WallWithWindow_InteriorTrim.001",
+        "WallWithWindow_Jamb",
+        "WallWithWindow_Jamb.001",
+        "WallWithWindow_LeftPier",
+        "WallWithWindow_Lower",
+        "WallWithWindow_Mullion",
+        "WallWithWindow_Mullion.001",
+        "WallWithWindow_Mullion.002",
+        "WallWithWindow_RightPier",
+        "WallWithWindow_Upper",
+        "WallWithWindow_WindowSill"
+      ],
+      "mesh_count": 16,
+      "triangles": 224,
+      "collision_boxes": [
+        {
+          "node": "WallWithWindow_Lower",
+          "center": [
+            0.0,
+            0.075,
+            0.525
+          ],
+          "size": [
+            3.0,
+            0.15,
+            1.05
+          ]
+        },
+        {
+          "node": "WallWithWindow_BelowSill",
+          "center": [
+            0.0,
+            0.075,
+            1.15
+          ],
+          "size": [
+            3.0,
+            0.15,
+            0.19999999999999996
+          ]
+        },
+        {
+          "node": "WallWithWindow_Upper",
+          "center": [
+            0.0,
+            0.075,
+            3.25
+          ],
+          "size": [
+            3.0,
+            0.15,
+            1.5
+          ]
+        },
+        {
+          "node": "WallWithWindow_LeftPier",
+          "center": [
+            -1.3399999999999999,
+            0.075,
+            1.875
+          ],
+          "size": [
+            0.32000000000000006,
+            0.15,
+            1.25
+          ]
+        },
+        {
+          "node": "WallWithWindow_RightPier",
+          "center": [
+            1.3399999999999999,
+            0.075,
+            1.875
+          ],
+          "size": [
+            0.32000000000000006,
+            0.15,
+            1.25
+          ]
+        },
+        {
+          "node": "WallWithWindow_Jamb",
+          "center": [
+            -1.15,
+            0.075,
+            1.875
+          ],
+          "size": [
+            0.06,
+            0.19,
+            1.25
+          ]
+        },
+        {
+          "node": "WallWithWindow_Jamb.001",
+          "center": [
+            1.15,
+            0.075,
+            1.875
+          ],
+          "size": [
+            0.06,
+            0.19,
+            1.25
+          ]
+        },
+        {
+          "node": "WallWithWindow_FrameRail",
+          "center": [
+            0,
+            0.075,
+            1.28
+          ],
+          "size": [
+            2.24,
+            0.19,
+            0.06
+          ]
+        },
+        {
+          "node": "WallWithWindow_FrameRail.001",
+          "center": [
+            0,
+            0.075,
+            2.47
+          ],
+          "size": [
+            2.24,
+            0.19,
+            0.06
+          ]
+        },
+        {
+          "node": "WallWithWindow_Glass",
+          "center": [
+            0,
+            0.075,
+            1.875
+          ],
+          "size": [
+            2.24,
+            0.008,
+            1.13
+          ]
+        },
+        {
+          "node": "WallWithWindow_WindowSill",
+          "center": [
+            0,
+            0.1,
+            1.23
+          ],
+          "size": [
+            2.48,
+            0.33,
+            0.04
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ClinicAwning",
+      "dimensions_m": [
+        6.199999809265137,
+        1.1484640836715698,
+        0.4549964964389801
+      ],
+      "bounds_local": [
+        [
+          -3.0999999046325684,
+          -0.010964035987854004,
+          -0.017290115356445312
+        ],
+        [
+          3.0999999046325684,
+          1.1375000476837158,
+          0.4377063810825348
+        ]
+      ],
+      "nodes": [
+        "ClinicAwning",
+        "ClinicAwning_Brace",
+        "ClinicAwning_Brace.001",
+        "ClinicAwning_Brace.002",
+        "ClinicAwning_Canvas_00",
+        "ClinicAwning_Canvas_01",
+        "ClinicAwning_Canvas_02",
+        "ClinicAwning_Canvas_03",
+        "ClinicAwning_Canvas_04",
+        "ClinicAwning_Canvas_05",
+        "ClinicAwning_Canvas_06",
+        "ClinicAwning_Canvas_07",
+        "ClinicAwning_Canvas_08",
+        "ClinicAwning_Canvas_09",
+        "ClinicAwning_Canvas_10",
+        "ClinicAwning_Canvas_11",
+        "ClinicAwning_Canvas_12",
+        "ClinicAwning_Canvas_13",
+        "ClinicAwning_Canvas_14",
+        "ClinicAwning_Canvas_15",
+        "ClinicAwning_Canvas_16",
+        "ClinicAwning_Canvas_17",
+        "ClinicAwning_Canvas_18",
+        "ClinicAwning_Canvas_19",
+        "ClinicAwning_FrontBar",
+        "ClinicAwning_Valance_00",
+        "ClinicAwning_Valance_01",
+        "ClinicAwning_Valance_02",
+        "ClinicAwning_Valance_03",
+        "ClinicAwning_Valance_04",
+        "ClinicAwning_Valance_05",
+        "ClinicAwning_Valance_06",
+        "ClinicAwning_Valance_07",
+        "ClinicAwning_Valance_08",
+        "ClinicAwning_Valance_09",
+        "ClinicAwning_Valance_10",
+        "ClinicAwning_Valance_11",
+        "ClinicAwning_Valance_12",
+        "ClinicAwning_Valance_13",
+        "ClinicAwning_Valance_14",
+        "ClinicAwning_Valance_15",
+        "ClinicAwning_Valance_16",
+        "ClinicAwning_Valance_17",
+        "ClinicAwning_Valance_18",
+        "ClinicAwning_Valance_19",
+        "ClinicAwning_WallBracket",
+        "ClinicAwning_WallBracket.001",
+        "ClinicAwning_WallBracket.002"
+      ],
+      "mesh_count": 47,
+      "triangles": 676,
+      "collision_boxes": []
+    },
+    {
+      "name": "ClinicSign",
+      "dimensions_m": [
+        5.099999904632568,
+        0.13200000301003456,
+        0.7599999904632568
+      ],
+      "bounds_local": [
+        [
+          -2.549999952316284,
+          -0.05000000074505806,
+          0.0
+        ],
+        [
+          2.549999952316284,
+          0.0820000022649765,
+          0.7599999904632568
+        ]
+      ],
+      "nodes": [
+        "ClinicSign",
+        "ClinicSign_Backing",
+        "ClinicSign_Bolt",
+        "ClinicSign_Bolt.001",
+        "ClinicSign_Bolt.002",
+        "ClinicSign_Bolt.003",
+        "ClinicSign_CrossHorizontal",
+        "ClinicSign_CrossVertical",
+        "ClinicSign_Enamel",
+        "ClinicSign_PaintWear",
+        "ClinicSign_PaintWear.001",
+        "ClinicSign_PaintWear.002",
+        "ClinicSign_Title"
+      ],
+      "mesh_count": 12,
+      "triangles": 598,
+      "collision_boxes": []
+    },
+    {
+      "name": "ClinicFacadeTrim",
+      "dimensions_m": [
+        6.340000152587891,
+        0.36500001698732376,
+        4.130000114440918
+      ],
+      "bounds_local": [
+        [
+          -3.1700000762939453,
+          -0.06000000983476639,
+          0.0
+        ],
+        [
+          3.1700000762939453,
+          0.3050000071525574,
+          4.130000114440918
+        ]
+      ],
+      "nodes": [
+        "ClinicFacadeTrim",
+        "ClinicFacadeTrim_CornerPier",
+        "ClinicFacadeTrim_CornerPier.001",
+        "ClinicFacadeTrim_Cornice",
+        "ClinicFacadeTrim_Downpipe",
+        "ClinicFacadeTrim_Number",
+        "ClinicFacadeTrim_NumberPlate",
+        "ClinicFacadeTrim_PaintChip_00",
+        "ClinicFacadeTrim_PaintChip_01",
+        "ClinicFacadeTrim_PaintChip_02",
+        "ClinicFacadeTrim_PaintChip_03",
+        "ClinicFacadeTrim_PaintChip_04",
+        "ClinicFacadeTrim_PierFoot",
+        "ClinicFacadeTrim_PierFoot.001",
+        "ClinicFacadeTrim_PipeClip",
+        "ClinicFacadeTrim_PipeClip.001",
+        "ClinicFacadeTrim_PipeClip.002"
+      ],
+      "mesh_count": 16,
+      "triangles": 341,
+      "collision_boxes": []
+    },
+    {
+      "name": "ClinicThreshold",
+      "dimensions_m": [
+        2.200000047683716,
+        0.15000000596046448,
+        0.07999999821186066
+      ],
+      "bounds_local": [
+        [
+          -1.100000023841858,
+          0.0,
+          -0.07999999821186066
+        ],
+        [
+          1.100000023841858,
+          0.15000000596046448,
+          0.0
+        ]
+      ],
+      "nodes": [
+        "ClinicThreshold",
+        "ClinicThreshold_Slab"
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "collision_boxes": [
+        {
+          "node": "ClinicThreshold_Slab",
+          "center": [
+            0,
+            0.075,
+            -0.04
+          ],
+          "size": [
+            2.2,
+            0.15,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CeilingTile",
+      "dimensions_m": [
+        1.0,
+        1.0,
+        0.11999999731779099
+      ],
+      "bounds_local": [
+        [
+          -0.5,
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.11999999731779099
+        ]
+      ],
+      "nodes": [
+        "CeilingTile",
+        "CeilingTile_Panel"
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "collision_boxes": [
+        {
+          "node": "CeilingTile_Panel",
+          "center": [
+            0,
+            0,
+            0.06
+          ],
+          "size": [
+            1,
+            1,
+            0.12
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RoofTile",
+      "dimensions_m": [
+        1.0,
+        1.0,
+        0.07999999821186066
+      ],
+      "bounds_local": [
+        [
+          -0.5,
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.07999999821186066
+        ]
+      ],
+      "nodes": [
+        "RoofTile",
+        "RoofTile_Slab"
+      ],
+      "mesh_count": 1,
+      "triangles": 12,
+      "collision_boxes": [
+        {
+          "node": "RoofTile_Slab",
+          "center": [
+            0,
+            0,
+            0.04
+          ],
+          "size": [
+            1,
+            1,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CeilingLight",
+      "dimensions_m": [
+        1.159999966621399,
+        0.23999999463558197,
+        0.07000000029802322
+      ],
+      "bounds_local": [
+        [
+          -0.5799999833106995,
+          -0.11999999731779099,
+          0.0
+        ],
+        [
+          0.5799999833106995,
+          0.11999999731779099,
+          0.07000000029802322
+        ]
+      ],
+      "nodes": [
+        "CeilingLight",
+        "CeilingLight_Diffuser",
+        "CeilingLight_Diffuser.001",
+        "CeilingLight_Housing"
+      ],
+      "mesh_count": 3,
+      "triangles": 132,
+      "collision_boxes": []
+    },
+    {
+      "name": "ClinicRoofEdge",
+      "dimensions_m": [
+        6.300000190734863,
+        4.299999624490738,
+        0.20000000298023224
+      ],
+      "bounds_local": [
+        [
+          -3.1500000953674316,
+          -4.149999618530273,
+          0.0
+        ],
+        [
+          3.1500000953674316,
+          0.15000000596046448,
+          0.20000000298023224
+        ]
+      ],
+      "nodes": [
+        "ClinicRoofEdge",
+        "ClinicRoofEdge_FrontBackRoofEdge",
+        "ClinicRoofEdge_FrontBackRoofEdge.001",
+        "ClinicRoofEdge_SideRoofEdge",
+        "ClinicRoofEdge_SideRoofEdge.001"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": [
+        {
+          "node": "ClinicRoofEdge_FrontBackRoofEdge",
+          "center": [
+            0,
+            0.075,
+            0.1
+          ],
+          "size": [
+            6.3,
+            0.15,
+            0.2
+          ]
+        },
+        {
+          "node": "ClinicRoofEdge_FrontBackRoofEdge.001",
+          "center": [
+            0,
+            -4.075,
+            0.1
+          ],
+          "size": [
+            6.3,
+            0.15,
+            0.2
+          ]
+        },
+        {
+          "node": "ClinicRoofEdge_SideRoofEdge",
+          "center": [
+            -3.075,
+            -2,
+            0.1
+          ],
+          "size": [
+            0.15,
+            4,
+            0.2
+          ]
+        },
+        {
+          "node": "ClinicRoofEdge_SideRoofEdge.001",
+          "center": [
+            3.075,
+            -2,
+            0.1
+          ],
+          "size": [
+            0.15,
+            4,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ClinicCeilingTrim",
+      "dimensions_m": [
+        6.0,
+        4.0,
+        0.05000000074505806
+      ],
+      "bounds_local": [
+        [
+          -3.0,
+          -4.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0,
+          0.05000000074505806
+        ]
+      ],
+      "nodes": [
+        "ClinicCeilingTrim",
+        "ClinicCeilingTrim_FrontBackTrim",
+        "ClinicCeilingTrim_FrontBackTrim.001",
+        "ClinicCeilingTrim_SideTrim",
+        "ClinicCeilingTrim_SideTrim.001"
+      ],
+      "mesh_count": 4,
+      "triangles": 48,
+      "collision_boxes": []
+    }
+  ],
+  "placements": [
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_00",
+      "position_blender": [
+        -2.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_00",
+      "position_blender": [
+        -2.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_00",
+      "position_blender": [
+        -2.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_01",
+      "position_blender": [
+        -2.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_01",
+      "position_blender": [
+        -2.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_01",
+      "position_blender": [
+        -2.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_02",
+      "position_blender": [
+        -2.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_02",
+      "position_blender": [
+        -2.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_02",
+      "position_blender": [
+        -2.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_03",
+      "position_blender": [
+        -2.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_03",
+      "position_blender": [
+        -2.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_03",
+      "position_blender": [
+        -2.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_04",
+      "position_blender": [
+        -1.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_04",
+      "position_blender": [
+        -1.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_04",
+      "position_blender": [
+        -1.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_05",
+      "position_blender": [
+        -1.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_05",
+      "position_blender": [
+        -1.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_05",
+      "position_blender": [
+        -1.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_06",
+      "position_blender": [
+        -1.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_06",
+      "position_blender": [
+        -1.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_06",
+      "position_blender": [
+        -1.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_07",
+      "position_blender": [
+        -1.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_07",
+      "position_blender": [
+        -1.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_07",
+      "position_blender": [
+        -1.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_08",
+      "position_blender": [
+        -0.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_08",
+      "position_blender": [
+        -0.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_08",
+      "position_blender": [
+        -0.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_09",
+      "position_blender": [
+        -0.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_09",
+      "position_blender": [
+        -0.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_09",
+      "position_blender": [
+        -0.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_10",
+      "position_blender": [
+        -0.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_10",
+      "position_blender": [
+        -0.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_10",
+      "position_blender": [
+        -0.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_11",
+      "position_blender": [
+        -0.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_11",
+      "position_blender": [
+        -0.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_11",
+      "position_blender": [
+        -0.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_12",
+      "position_blender": [
+        0.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_12",
+      "position_blender": [
+        0.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_12",
+      "position_blender": [
+        0.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_13",
+      "position_blender": [
+        0.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_13",
+      "position_blender": [
+        0.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_13",
+      "position_blender": [
+        0.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_14",
+      "position_blender": [
+        0.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_14",
+      "position_blender": [
+        0.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_14",
+      "position_blender": [
+        0.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_15",
+      "position_blender": [
+        0.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_15",
+      "position_blender": [
+        0.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_15",
+      "position_blender": [
+        0.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_16",
+      "position_blender": [
+        1.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_16",
+      "position_blender": [
+        1.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_16",
+      "position_blender": [
+        1.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_17",
+      "position_blender": [
+        1.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_17",
+      "position_blender": [
+        1.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_17",
+      "position_blender": [
+        1.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_18",
+      "position_blender": [
+        1.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_18",
+      "position_blender": [
+        1.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_18",
+      "position_blender": [
+        1.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_19",
+      "position_blender": [
+        1.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_19",
+      "position_blender": [
+        1.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_19",
+      "position_blender": [
+        1.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_20",
+      "position_blender": [
+        2.5,
+        -0.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_20",
+      "position_blender": [
+        2.5,
+        -0.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_20",
+      "position_blender": [
+        2.5,
+        -0.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_21",
+      "position_blender": [
+        2.5,
+        -1.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_21",
+      "position_blender": [
+        2.5,
+        -1.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_21",
+      "position_blender": [
+        2.5,
+        -1.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_22",
+      "position_blender": [
+        2.5,
+        -2.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_22",
+      "position_blender": [
+        2.5,
+        -2.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_22",
+      "position_blender": [
+        2.5,
+        -2.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "FloorTile",
+      "node": "FloorTile_Placed_23",
+      "position_blender": [
+        2.5,
+        -3.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingTile",
+      "node": "CeilingTile_Placed_23",
+      "position_blender": [
+        2.5,
+        -3.5,
+        4
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "RoofTile",
+      "node": "RoofTile_Placed_23",
+      "position_blender": [
+        2.5,
+        -3.5,
+        4.12
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_00",
+      "position_blender": [
+        -2.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_01",
+      "position_blender": [
+        -1.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_02",
+      "position_blender": [
+        -0.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_03",
+      "position_blender": [
+        0.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_04",
+      "position_blender": [
+        1.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_SouthWall_05",
+      "position_blender": [
+        2.5,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_WestWall_00",
+      "position_blender": [
+        -3,
+        -0.5,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_EastWall_00",
+      "position_blender": [
+        3,
+        -0.5,
+        0
+      ],
+      "rotation_z": -1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_WestWall_01",
+      "position_blender": [
+        -3,
+        -1.5,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_EastWall_01",
+      "position_blender": [
+        3,
+        -1.5,
+        0
+      ],
+      "rotation_z": -1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_WestWall_02",
+      "position_blender": [
+        -3,
+        -2.5,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_EastWall_02",
+      "position_blender": [
+        3,
+        -2.5,
+        0
+      ],
+      "rotation_z": -1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_WestWall_03",
+      "position_blender": [
+        -3,
+        -3.5,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "WallSegment",
+      "node": "Clinic_EastWall_03",
+      "position_blender": [
+        3,
+        -3.5,
+        0
+      ],
+      "rotation_z": -1.5707963267948966
+    },
+    {
+      "asset": "WallCorner",
+      "node": "WallCorner_Placed_00",
+      "position_blender": [
+        3,
+        0,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "WallCorner",
+      "node": "WallCorner_Placed_01",
+      "position_blender": [
+        -3,
+        0,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "WallCorner",
+      "node": "WallCorner_Placed_02",
+      "position_blender": [
+        -3,
+        -4,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "WallCorner",
+      "node": "WallCorner_Placed_03",
+      "position_blender": [
+        3,
+        -4,
+        0
+      ],
+      "rotation_z": -1.5707963267948966
+    },
+    {
+      "asset": "WallWithDoor",
+      "node": "Clinic_EntryWall",
+      "position_blender": [
+        1.5,
+        0,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "DoorFrame",
+      "node": "Clinic_DoorFrame",
+      "position_blender": [
+        1.5,
+        0,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Door",
+      "node": "Clinic_Door",
+      "position_blender": [
+        1.5,
+        0,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "MedicineCabinet",
+      "node": "Clinic_MedicineCabinet",
+      "position_blender": [
+        -2.76,
+        -1.7,
+        0
+      ],
+      "rotation_z": 1.5707963267948966
+    },
+    {
+      "asset": "DoctorDesk",
+      "node": "Clinic_DoctorDesk",
+      "position_blender": [
+        -0.6,
+        -1.72,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "DoctorChair",
+      "node": "Clinic_DoctorChair",
+      "position_blender": [
+        -0.6,
+        -2.56,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "PatientChair",
+      "node": "Clinic_PatientChair",
+      "position_blender": [
+        -0.6,
+        -0.73,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingLight",
+      "node": "CeilingLight_Placed_00",
+      "position_blender": [
+        -1.5,
+        -2,
+        3.91
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CeilingLight",
+      "node": "CeilingLight_Placed_01",
+      "position_blender": [
+        1.5,
+        -2,
+        3.91
+      ],
+      "rotation_z": 0
+    }
+  ],
+  "furniture": [
+    {
+      "name": "MedicineCabinet",
+      "node": "Clinic_MedicineCabinet",
+      "position_blender": [
+        -2.759999990463257,
+        -1.7000000476837158,
+        0.0
+      ],
+      "rotation_z": 1.5707963705062866,
+      "world_bounds": [
+        [
+          -2.9600000381469727,
+          -2.3000001907348633,
+          0.0
+        ],
+        [
+          -2.559999942779541,
+          -1.100000023841858,
+          1.7999999523162842
+        ]
+      ]
+    },
+    {
+      "name": "DoctorDesk",
+      "node": "Clinic_DoctorDesk",
+      "position_blender": [
+        -0.6000000238418579,
+        -1.7200000286102295,
+        0.0
+      ],
+      "rotation_z": 0.0,
+      "world_bounds": [
+        [
+          -1.4000000953674316,
+          -2.120000123977661,
+          -2.980232238769531E-08
+        ],
+        [
+          0.19999998807907104,
+          -1.3200000524520874,
+          0.75
+        ]
+      ]
+    },
+    {
+      "name": "DoctorChair",
+      "node": "Clinic_DoctorChair",
+      "position_blender": [
+        -0.6000000238418579,
+        -2.559999942779541,
+        0.0
+      ],
+      "rotation_z": 3.1415927410125732,
+      "world_bounds": [
+        [
+          -0.9450000524520874,
+          -2.8966124057769775,
+          -3.725290298461914E-09
+        ],
+        [
+          -0.2849999964237213,
+          -2.2233874797821045,
+          1.0399999618530273
+        ]
+      ]
+    },
+    {
+      "name": "PatientChair",
+      "node": "Clinic_PatientChair",
+      "position_blender": [
+        -0.6000000238418579,
+        -0.7300000190734863,
+        0.0
+      ],
+      "rotation_z": 0.0,
+      "world_bounds": [
+        [
+          -0.8400000333786011,
+          -0.9600000381469727,
+          0.0
+        ],
+        [
+          -0.36000001430511475,
+          -0.5,
+          0.9100000262260437
+        ]
+      ]
+    }
+  ],
+  "collisions": [
+    {
+      "name": "FloorTile_Placed_00_FloorTile_Surface",
+      "parent": "FloorTile_Placed_00",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_00_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_00",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_00_RoofTile_Slab",
+      "parent": "RoofTile_Placed_00",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_01_FloorTile_Surface",
+      "parent": "FloorTile_Placed_01",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_01_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_01",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_01_RoofTile_Slab",
+      "parent": "RoofTile_Placed_01",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_02_FloorTile_Surface",
+      "parent": "FloorTile_Placed_02",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_02_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_02",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_02_RoofTile_Slab",
+      "parent": "RoofTile_Placed_02",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_03_FloorTile_Surface",
+      "parent": "FloorTile_Placed_03",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_03_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_03",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_03_RoofTile_Slab",
+      "parent": "RoofTile_Placed_03",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_04_FloorTile_Surface",
+      "parent": "FloorTile_Placed_04",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_04_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_04",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_04_RoofTile_Slab",
+      "parent": "RoofTile_Placed_04",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_05_FloorTile_Surface",
+      "parent": "FloorTile_Placed_05",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_05_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_05",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_05_RoofTile_Slab",
+      "parent": "RoofTile_Placed_05",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_06_FloorTile_Surface",
+      "parent": "FloorTile_Placed_06",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_06_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_06",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_06_RoofTile_Slab",
+      "parent": "RoofTile_Placed_06",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_07_FloorTile_Surface",
+      "parent": "FloorTile_Placed_07",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_07_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_07",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_07_RoofTile_Slab",
+      "parent": "RoofTile_Placed_07",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_08_FloorTile_Surface",
+      "parent": "FloorTile_Placed_08",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_08_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_08",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_08_RoofTile_Slab",
+      "parent": "RoofTile_Placed_08",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_09_FloorTile_Surface",
+      "parent": "FloorTile_Placed_09",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_09_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_09",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_09_RoofTile_Slab",
+      "parent": "RoofTile_Placed_09",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_10_FloorTile_Surface",
+      "parent": "FloorTile_Placed_10",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_10_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_10",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_10_RoofTile_Slab",
+      "parent": "RoofTile_Placed_10",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_11_FloorTile_Surface",
+      "parent": "FloorTile_Placed_11",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_11_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_11",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_11_RoofTile_Slab",
+      "parent": "RoofTile_Placed_11",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_12_FloorTile_Surface",
+      "parent": "FloorTile_Placed_12",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_12_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_12",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_12_RoofTile_Slab",
+      "parent": "RoofTile_Placed_12",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_13_FloorTile_Surface",
+      "parent": "FloorTile_Placed_13",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_13_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_13",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_13_RoofTile_Slab",
+      "parent": "RoofTile_Placed_13",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_14_FloorTile_Surface",
+      "parent": "FloorTile_Placed_14",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_14_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_14",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_14_RoofTile_Slab",
+      "parent": "RoofTile_Placed_14",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_15_FloorTile_Surface",
+      "parent": "FloorTile_Placed_15",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_15_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_15",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_15_RoofTile_Slab",
+      "parent": "RoofTile_Placed_15",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_16_FloorTile_Surface",
+      "parent": "FloorTile_Placed_16",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_16_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_16",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_16_RoofTile_Slab",
+      "parent": "RoofTile_Placed_16",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_17_FloorTile_Surface",
+      "parent": "FloorTile_Placed_17",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_17_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_17",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_17_RoofTile_Slab",
+      "parent": "RoofTile_Placed_17",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_18_FloorTile_Surface",
+      "parent": "FloorTile_Placed_18",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_18_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_18",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_18_RoofTile_Slab",
+      "parent": "RoofTile_Placed_18",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_19_FloorTile_Surface",
+      "parent": "FloorTile_Placed_19",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_19_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_19",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_19_RoofTile_Slab",
+      "parent": "RoofTile_Placed_19",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_20_FloorTile_Surface",
+      "parent": "FloorTile_Placed_20",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_20_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_20",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_20_RoofTile_Slab",
+      "parent": "RoofTile_Placed_20",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_21_FloorTile_Surface",
+      "parent": "FloorTile_Placed_21",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_21_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_21",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_21_RoofTile_Slab",
+      "parent": "RoofTile_Placed_21",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_22_FloorTile_Surface",
+      "parent": "FloorTile_Placed_22",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_22_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_22",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_22_RoofTile_Slab",
+      "parent": "RoofTile_Placed_22",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "FloorTile_Placed_23_FloorTile_Surface",
+      "parent": "FloorTile_Placed_23",
+      "center_blender": [
+        0,
+        0,
+        -0.075
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.15
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "CeilingTile_Placed_23_CeilingTile_Panel",
+      "parent": "CeilingTile_Placed_23",
+      "center_blender": [
+        0,
+        0,
+        0.06
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.12
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "RoofTile_Placed_23_RoofTile_Slab",
+      "parent": "RoofTile_Placed_23",
+      "center_blender": [
+        0,
+        0,
+        0.04
+      ],
+      "size_blender": [
+        1,
+        1,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_00_WallSegment",
+      "parent": "Clinic_SouthWall_00",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_01_WallSegment",
+      "parent": "Clinic_SouthWall_01",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_02_WallSegment",
+      "parent": "Clinic_SouthWall_02",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_03_WallSegment",
+      "parent": "Clinic_SouthWall_03",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_04_WallSegment",
+      "parent": "Clinic_SouthWall_04",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_SouthWall_05_WallSegment",
+      "parent": "Clinic_SouthWall_05",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_WestWall_00_WallSegment",
+      "parent": "Clinic_WestWall_00",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EastWall_00_WallSegment",
+      "parent": "Clinic_EastWall_00",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_WestWall_01_WallSegment",
+      "parent": "Clinic_WestWall_01",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EastWall_01_WallSegment",
+      "parent": "Clinic_EastWall_01",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_WestWall_02_WallSegment",
+      "parent": "Clinic_WestWall_02",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EastWall_02_WallSegment",
+      "parent": "Clinic_EastWall_02",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_WestWall_03_WallSegment",
+      "parent": "Clinic_WestWall_03",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EastWall_03_WallSegment",
+      "parent": "Clinic_EastWall_03",
+      "center_blender": [
+        0.0,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        1.0,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallCorner_Placed_00_WallCorner",
+      "parent": "WallCorner_Placed_00",
+      "center_blender": [
+        0.075,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.15,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallCorner_Placed_01_WallCorner",
+      "parent": "WallCorner_Placed_01",
+      "center_blender": [
+        0.075,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.15,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallCorner_Placed_02_WallCorner",
+      "parent": "WallCorner_Placed_02",
+      "center_blender": [
+        0.075,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.15,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallCorner_Placed_03_WallCorner",
+      "parent": "WallCorner_Placed_03",
+      "center_blender": [
+        0.075,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.15,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EntryWall_WallWithDoor_Left",
+      "parent": "Clinic_EntryWall",
+      "center_blender": [
+        -1.3399999999999999,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.32000000000000006,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EntryWall_WallWithDoor_Right",
+      "parent": "Clinic_EntryWall",
+      "center_blender": [
+        1.3399999999999999,
+        0.075,
+        2.0
+      ],
+      "size_blender": [
+        0.32000000000000006,
+        0.15,
+        4.0
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_EntryWall_WallWithDoor_Lintel",
+      "parent": "Clinic_EntryWall",
+      "center_blender": [
+        0.0,
+        0.075,
+        3.29
+      ],
+      "size_blender": [
+        2.36,
+        0.15,
+        1.42
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoorFrame_DoorFrame_Left",
+      "parent": "Clinic_DoorFrame",
+      "center_blender": [
+        -1.14,
+        0.075,
+        1.25
+      ],
+      "size_blender": [
+        0.08,
+        0.19,
+        2.5
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoorFrame_DoorFrame_Right",
+      "parent": "Clinic_DoorFrame",
+      "center_blender": [
+        1.14,
+        0.075,
+        1.25
+      ],
+      "size_blender": [
+        0.08,
+        0.19,
+        2.5
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoorFrame_DoorFrame_Header",
+      "parent": "Clinic_DoorFrame",
+      "center_blender": [
+        0,
+        0.075,
+        2.54
+      ],
+      "size_blender": [
+        2.36,
+        0.19,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_Door_Door_LeafCollision_Left",
+      "parent": "Door_Hinge_Left.001",
+      "center_blender": [
+        0.54375,
+        0,
+        1.24
+      ],
+      "size_blender": [
+        1.0875,
+        0.045,
+        2.48
+      ],
+      "dynamic": true
+    },
+    {
+      "name": "Clinic_Door_Door_LeafCollision_Right",
+      "parent": "Door_Hinge_Right.001",
+      "center_blender": [
+        -0.54375,
+        0,
+        1.24
+      ],
+      "size_blender": [
+        1.0875,
+        0.045,
+        2.48
+      ],
+      "dynamic": true
+    },
+    {
+      "name": "Clinic_MedicineCabinet_Body",
+      "parent": "Clinic_MedicineCabinet",
+      "center_blender": [
+        0,
+        0,
+        0.9
+      ],
+      "size_blender": [
+        1.2,
+        0.4,
+        1.8
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoctorDesk_Top",
+      "parent": "Clinic_DoctorDesk",
+      "center_blender": [
+        0,
+        0,
+        0.715
+      ],
+      "size_blender": [
+        1.6,
+        0.8,
+        0.07
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoctorDesk_LeftPedestal",
+      "parent": "Clinic_DoctorDesk",
+      "center_blender": [
+        -0.59,
+        0,
+        0.34
+      ],
+      "size_blender": [
+        0.38,
+        0.7,
+        0.68
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoctorDesk_RightPedestal",
+      "parent": "Clinic_DoctorDesk",
+      "center_blender": [
+        0.59,
+        0,
+        0.34
+      ],
+      "size_blender": [
+        0.38,
+        0.7,
+        0.68
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoctorDesk_Modesty",
+      "parent": "Clinic_DoctorDesk",
+      "center_blender": [
+        0,
+        0.3,
+        0.47
+      ],
+      "size_blender": [
+        0.8,
+        0.035,
+        0.38
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_DoctorChair_SeatEnvelope",
+      "parent": "Clinic_DoctorChair",
+      "center_blender": [
+        0,
+        0,
+        0.55
+      ],
+      "size_blender": [
+        0.7,
+        0.7,
+        1.1
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "Clinic_PatientChair_ChairEnvelope",
+      "parent": "Clinic_PatientChair",
+      "center_blender": [
+        0,
+        0,
+        0.455
+      ],
+      "size_blender": [
+        0.48,
+        0.46,
+        0.91
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_Lower",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0.0,
+        0.075,
+        0.525
+      ],
+      "size_blender": [
+        3.0,
+        0.15,
+        1.05
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_BelowSill",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0.0,
+        0.075,
+        1.15
+      ],
+      "size_blender": [
+        3.0,
+        0.15,
+        0.19999999999999996
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_Upper",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0.0,
+        0.075,
+        3.25
+      ],
+      "size_blender": [
+        3.0,
+        0.15,
+        1.5
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_LeftPier",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        -1.3399999999999999,
+        0.075,
+        1.875
+      ],
+      "size_blender": [
+        0.32000000000000006,
+        0.15,
+        1.25
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_RightPier",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        1.3399999999999999,
+        0.075,
+        1.875
+      ],
+      "size_blender": [
+        0.32000000000000006,
+        0.15,
+        1.25
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_Jamb",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        -1.15,
+        0.075,
+        1.875
+      ],
+      "size_blender": [
+        0.06,
+        0.19,
+        1.25
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_Jamb.001",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        1.15,
+        0.075,
+        1.875
+      ],
+      "size_blender": [
+        0.06,
+        0.19,
+        1.25
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_FrameRail",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0,
+        0.075,
+        1.28
+      ],
+      "size_blender": [
+        2.24,
+        0.19,
+        0.06
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_FrameRail.001",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0,
+        0.075,
+        2.47
+      ],
+      "size_blender": [
+        2.24,
+        0.19,
+        0.06
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_Glass",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0,
+        0.075,
+        1.875
+      ],
+      "size_blender": [
+        2.24,
+        0.008,
+        1.13
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "WallWithWindow_WindowSill",
+      "parent": "WallWithWindow",
+      "center_blender": [
+        0,
+        0.1,
+        1.23
+      ],
+      "size_blender": [
+        2.48,
+        0.33,
+        0.04
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "ClinicThreshold_Slab",
+      "parent": "ClinicThreshold",
+      "center_blender": [
+        0,
+        0.075,
+        -0.04
+      ],
+      "size_blender": [
+        2.2,
+        0.15,
+        0.08
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "ClinicRoofEdge_FrontBackRoofEdge",
+      "parent": "ClinicRoofEdge",
+      "center_blender": [
+        0,
+        0.075,
+        0.1
+      ],
+      "size_blender": [
+        6.3,
+        0.15,
+        0.2
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "ClinicRoofEdge_FrontBackRoofEdge.001",
+      "parent": "ClinicRoofEdge",
+      "center_blender": [
+        0,
+        -4.075,
+        0.1
+      ],
+      "size_blender": [
+        6.3,
+        0.15,
+        0.2
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "ClinicRoofEdge_SideRoofEdge",
+      "parent": "ClinicRoofEdge",
+      "center_blender": [
+        -3.075,
+        -2,
+        0.1
+      ],
+      "size_blender": [
+        0.15,
+        4,
+        0.2
+      ],
+      "dynamic": false
+    },
+    {
+      "name": "ClinicRoofEdge_SideRoofEdge.001",
+      "parent": "ClinicRoofEdge",
+      "center_blender": [
+        3.075,
+        -2,
+        0.1
+      ],
+      "size_blender": [
+        0.15,
+        4,
+        0.2
+      ],
+      "dynamic": false
+    }
+  ],
+  "ceiling_collection": "Clinic_Ceiling",
+  "roof_collection": "Clinic_Roof",
+  "remaining": "Neighbourhood/background enclosure is milestone 2. Godot player collision testing is milestone 3.",
+  "source_street": "Clinic_Project/Street/Street_Stage3.blend"
+}

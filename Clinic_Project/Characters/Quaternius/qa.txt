@@ -1,0 +1,19 @@
+PASS official walk animation imported
+PASS official sitting animation imported
+PASS official stand animation imported
+PASS walk clip deforms leg skeleton
+PASS walk speed 1.25 m/s
+PASS east bend turns north
+PASS actor hides only at route end
+PASS exit hidden by buildings from x=-29.0
+PASS exit hidden by buildings from x=0.0
+PASS exit hidden by buildings from x=29.0
+PASS route respawns after delay
+PASS chair 0 pelvis alignment
+PASS chair 0 Foot.L foot IK grounded
+PASS chair 0 Foot.R foot IK grounded
+PASS chair 1 pelvis alignment
+PASS chair 1 Foot.L foot IK grounded
+PASS chair 1 Foot.R foot IK grounded
+PASS seat demo returns to street
+failures=0

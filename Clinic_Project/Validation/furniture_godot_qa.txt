@@ -1,0 +1,55 @@
+Godot 4.7.2-stable (official)
+PASS MedicineCabinet imported independently
+PASS Preserved node: MedicineCabinet
+PASS Preserved node: MedicineCabinet_Body
+PASS Preserved node: MedicineCabinet_Hinge_Left
+PASS Preserved node: MedicineCabinet_DoorFrame_Left
+PASS Preserved node: MedicineCabinet_Glass_Left
+PASS Preserved node: MedicineCabinet_Hinge_Right
+PASS Preserved node: MedicineCabinet_DoorFrame_Right
+PASS Preserved node: MedicineCabinet_Glass_Right
+PASS Preserved node: MedicineCabinet_Shelf_1
+PASS Preserved node: MedicineCabinet_Shelf_2
+PASS Preserved node: MedicineCabinet_Shelf_3
+PASS Preserved node: MedicineCabinet_Storage_1
+PASS Preserved node: MedicineCabinet_Storage_2
+PASS Preserved node: MedicineCabinet_Storage_3
+PASS DoctorDesk imported independently
+PASS Preserved node: DoctorDesk
+PASS Preserved node: DoctorDesk_Body
+PASS Preserved node: DoctorDesk_Drawer_Left_1
+PASS Preserved node: DoctorDesk_DrawerMesh_Left_1
+PASS Preserved node: DoctorDesk_Drawer_Left_2
+PASS Preserved node: DoctorDesk_DrawerMesh_Left_2
+PASS Preserved node: DoctorDesk_Drawer_Left_3
+PASS Preserved node: DoctorDesk_DrawerMesh_Left_3
+PASS Preserved node: DoctorDesk_Drawer_Right_1
+PASS Preserved node: DoctorDesk_DrawerMesh_Right_1
+PASS Preserved node: DoctorDesk_Drawer_Right_2
+PASS Preserved node: DoctorDesk_DrawerMesh_Right_2
+PASS Preserved node: DoctorDesk_Drawer_Right_3
+PASS Preserved node: DoctorDesk_DrawerMesh_Right_3
+PASS Preserved node: DoctorDesk_WorkSurface
+PASS DoctorChair imported independently
+PASS Preserved node: DoctorChair
+PASS Preserved node: DoctorChair_Base
+PASS Preserved node: DoctorChair_ExitAnchor
+PASS Preserved node: DoctorChair_Swivel
+PASS Preserved node: DoctorChair_SeatAnchor
+PASS Preserved node: DoctorChair_Upper
+PASS PatientChair imported independently
+PASS Preserved node: PatientChair
+PASS Preserved node: PatientChair_Body
+PASS Preserved node: PatientChair_SeatAnchor
+PASS Doctor-chair rear clearance >= 1 m
+PASS Main aisle >= 1.2 m
+PASS Player walks behind doctor chair
+PASS Player traverses east main aisle
+PASS Cabinet collision stops player at interaction front
+PASS Desk collision stops player
+PASS Doctor chair collision stops player
+PASS Patient chair collision stops player
+PASS New 2.50 m doorway passes a 2.40 m test capsule
+PASS Cabinet glass follows independent hinge
+PASS Drawer geometry follows slide pivot
+PASS Seat anchor follows swivel

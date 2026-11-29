@@ -1,0 +1,30 @@
+Quaternius Animated Men — 已接入
+
+源包：https://quaternius.com/packs/animatedmen.html
+官方页面标示 CC0；素材来自用户下载的 Male_Casual.blend。
+源文件保留于 Clinic_Project/character-model/Blends-20261128T182549Z-1-001/Blends。
+源文件 SHA256：A8D73B1CF413CB2EE22A375FFA07A97FE6919D78AEDA4C2A30E368360F23D11A
+Pedestrian.blend 为可重建的派生工程，原文件未修改。
+godot/assets/characters/Male_Casual.glb 是含动画的游戏模型，约 400 KB。
+场景内统一缩放 0.375，站立高度约 1.8 m。
+
+试玩：运行 Neighborhood/试玩诊所与街道.cmd。
+路人从西侧进入，沿诊所侧人行道步行，东侧转弯后绕至建筑背后离场。
+行走速度 1.25 m/s；离场等待 8 秒后重新开始；全程只保留一个路人。
+N：重新开始路人路线。
+T：切换医生椅坐姿、患者椅坐姿、返回街道。
+T 是模型坐姿验证，会直接移动人物到椅子；没有实现自动进诊所就座或玩家坐下。
+行人是环境展示角色，当前不包含避让玩家、对话或交通 AI。
+
+保留原包 Man_Walk、Man_Idle、Man_Sitting、Man_Standing。
+两把椅子分别派生 Man_SeatedDoctor / Man_SeatedPatient，使用原姿势加脚部 IK 调整。
+坐姿测试固定在动作 1 秒位置，臀部对齐已有椅子锚点，脚部目标贴地。
+未声称完成坐下/起身过渡流程。原包起身片段已保留但未接入交互。
+
+验证：
+18 项人物检查通过，含动画驱动腿骨、速度、转弯、离场、再出现、两椅骨盆及双脚定位。
+实际路线 1,984 个采样，地面缺口 0、障碍 0；玩家活动边界仅在路人路线检测中排除。
+离场位置从主街 x=-29/0/29 的观察点均被建筑遮挡。
+原有 68 项诊所与街道物理检查全部通过。
+Walking.png、Corner.png、DoctorChair.png、PatientChair.png 为 Godot 实际画面。
+复测：tools/Test-Pedestrian.ps1 -Preview。

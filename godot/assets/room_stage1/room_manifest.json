@@ -1,0 +1,273 @@
+{
+  "blender": "4.5.17 LTS",
+  "interior_m": [
+    10.0,
+    8.0,
+    4.0
+  ],
+  "wall_thickness_m": 0.15,
+  "rough_door_opening_m": [
+    2.2,
+    2.5
+  ],
+  "door_center_blender": [
+    3.5500000000000003,
+    4.075,
+    0
+  ],
+  "mesh_objects": 18,
+  "triangles": 216,
+  "materials": 4,
+  "collision_boxes": [
+    {
+      "name": "Room_Floor",
+      "center": [
+        0,
+        -0.075,
+        0
+      ],
+      "size": [
+        10.0,
+        0.15,
+        8.0
+      ]
+    },
+    {
+      "name": "Room_Wall_South",
+      "center": [
+        0,
+        2.0,
+        4.075
+      ],
+      "size": [
+        10.3,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "name": "Room_Wall_West",
+      "center": [
+        -5.075,
+        2.0,
+        0
+      ],
+      "size": [
+        0.15,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "name": "Room_Wall_East",
+      "center": [
+        5.075,
+        2.0,
+        0
+      ],
+      "size": [
+        0.15,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Left",
+      "center": [
+        -1.3499999999999999,
+        2.0,
+        -4.075
+      ],
+      "size": [
+        7.6000000000000005,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Right",
+      "center": [
+        4.9,
+        2.0,
+        -4.075
+      ],
+      "size": [
+        0.5,
+        4.0,
+        0.15
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Lintel",
+      "center": [
+        3.5500000000000003,
+        3.25,
+        -4.075
+      ],
+      "size": [
+        2.2,
+        1.5,
+        0.15
+      ]
+    },
+    {
+      "name": "Room_Ceiling",
+      "center": [
+        0,
+        4.075,
+        0
+      ],
+      "size": [
+        10.3,
+        0.15,
+        8.3
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "Room_Floor",
+      "dimensions": [
+        10.0,
+        8.0,
+        0.15000000596046448
+      ]
+    },
+    {
+      "name": "Room_Wall_South",
+      "dimensions": [
+        10.300000190734863,
+        0.15000000596046448,
+        4.0
+      ]
+    },
+    {
+      "name": "Room_Wall_West",
+      "dimensions": [
+        0.15000000596046448,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "name": "Room_Wall_East",
+      "dimensions": [
+        0.15000000596046448,
+        8.0,
+        4.0
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Left",
+      "dimensions": [
+        7.599999904632568,
+        0.15000000596046448,
+        4.0
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Right",
+      "dimensions": [
+        0.5,
+        0.15000000596046448,
+        4.0
+      ]
+    },
+    {
+      "name": "Room_Wall_North_Lintel",
+      "dimensions": [
+        2.200000047683716,
+        0.15000000596046448,
+        1.5
+      ]
+    },
+    {
+      "name": "Room_Ceiling",
+      "dimensions": [
+        10.300000190734863,
+        8.300000190734863,
+        0.15000000596046448
+      ]
+    },
+    {
+      "name": "Room_Skirting_South",
+      "dimensions": [
+        10.0,
+        0.024000000208616257,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Room_Skirting_West",
+      "dimensions": [
+        0.024000000208616257,
+        8.0,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Room_Skirting_East",
+      "dimensions": [
+        0.024000000208616257,
+        8.0,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Room_Skirting_North_Left",
+      "dimensions": [
+        7.449999809265137,
+        0.024000000208616257,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Room_Skirting_North_Right",
+      "dimensions": [
+        0.3499999940395355,
+        0.024000000208616257,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Room_DadoRail_South",
+      "dimensions": [
+        10.0,
+        0.024000000208616257,
+        0.04500000178813934
+      ]
+    },
+    {
+      "name": "Room_DadoRail_West",
+      "dimensions": [
+        0.024000000208616257,
+        8.0,
+        0.04500000178813934
+      ]
+    },
+    {
+      "name": "Room_DadoRail_East",
+      "dimensions": [
+        0.024000000208616257,
+        8.0,
+        0.04500000178813934
+      ]
+    },
+    {
+      "name": "Room_DadoRail_North_Left",
+      "dimensions": [
+        7.449999809265137,
+        0.024000000208616257,
+        0.04500000178813934
+      ]
+    },
+    {
+      "name": "Room_DadoRail_North_Right",
+      "dimensions": [
+        0.3499999940395355,
+        0.024000000208616257,
+        0.04500000178813934
+      ]
+    }
+  ]
+}

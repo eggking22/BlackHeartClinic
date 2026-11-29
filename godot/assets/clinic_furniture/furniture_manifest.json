@@ -1,0 +1,392 @@
+{
+  "room_m": [
+    10,
+    8,
+    4
+  ],
+  "door_opening_m": [
+    2.2,
+    2.5
+  ],
+  "assets": [
+    {
+      "name": "MedicineCabinet",
+      "dimensions_blender_m": [
+        1.2000000476837158,
+        0.4000000059604645,
+        1.7999999523162842
+      ],
+      "triangles": 1196,
+      "mesh_count": 8,
+      "nodes": [
+        "MedicineCabinet",
+        "MedicineCabinet_Body",
+        "MedicineCabinet_Hinge_Left",
+        "MedicineCabinet_DoorFrame_Left",
+        "MedicineCabinet_Glass_Left",
+        "MedicineCabinet_Hinge_Right",
+        "MedicineCabinet_DoorFrame_Right",
+        "MedicineCabinet_Glass_Right",
+        "MedicineCabinet_Shelf_1",
+        "MedicineCabinet_Shelf_2",
+        "MedicineCabinet_Shelf_3",
+        "MedicineCabinet_Storage_1",
+        "MedicineCabinet_Storage_2",
+        "MedicineCabinet_Storage_3"
+      ],
+      "collision_local_blender": [
+        {
+          "name": "Body",
+          "center": [
+            0,
+            0,
+            0.9
+          ],
+          "size": [
+            1.2,
+            0.4,
+            1.8
+          ]
+        }
+      ],
+      "placement_blender": {
+        "position": [
+          -4.75,
+          0.65,
+          0
+        ],
+        "rotation_z": 1.5707963267948966
+      },
+      "world_bounds_blender": [
+        [
+          -4.949999809265137,
+          0.04999994486570358,
+          0.0
+        ],
+        [
+          -4.550000190734863,
+          1.25,
+          1.7999999523162842
+        ]
+      ],
+      "collision_world_godot": [
+        {
+          "name": "MedicineCabinet_Body",
+          "center": [
+            -4.75,
+            0.8999999761581421,
+            -0.6499999761581421
+          ],
+          "size": [
+            0.4,
+            1.8,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DoctorDesk",
+      "dimensions_blender_m": [
+        1.600000023841858,
+        0.8000000715255737,
+        0.75
+      ],
+      "triangles": 2828,
+      "mesh_count": 7,
+      "nodes": [
+        "DoctorDesk",
+        "DoctorDesk_Body",
+        "DoctorDesk_Drawer_Left_1",
+        "DoctorDesk_DrawerMesh_Left_1",
+        "DoctorDesk_Drawer_Left_2",
+        "DoctorDesk_DrawerMesh_Left_2",
+        "DoctorDesk_Drawer_Left_3",
+        "DoctorDesk_DrawerMesh_Left_3",
+        "DoctorDesk_Drawer_Right_1",
+        "DoctorDesk_DrawerMesh_Right_1",
+        "DoctorDesk_Drawer_Right_2",
+        "DoctorDesk_DrawerMesh_Right_2",
+        "DoctorDesk_Drawer_Right_3",
+        "DoctorDesk_DrawerMesh_Right_3",
+        "DoctorDesk_WorkSurface"
+      ],
+      "collision_local_blender": [
+        {
+          "name": "Top",
+          "center": [
+            0,
+            0,
+            0.715
+          ],
+          "size": [
+            1.6,
+            0.8,
+            0.07
+          ]
+        },
+        {
+          "name": "LeftPedestal",
+          "center": [
+            -0.59,
+            0,
+            0.34
+          ],
+          "size": [
+            0.38,
+            0.7,
+            0.68
+          ]
+        },
+        {
+          "name": "RightPedestal",
+          "center": [
+            0.59,
+            0,
+            0.34
+          ],
+          "size": [
+            0.38,
+            0.7,
+            0.68
+          ]
+        },
+        {
+          "name": "Modesty",
+          "center": [
+            0,
+            0.3,
+            0.47
+          ],
+          "size": [
+            0.8,
+            0.035,
+            0.38
+          ]
+        }
+      ],
+      "placement_blender": {
+        "position": [
+          -0.3,
+          -0.5,
+          0
+        ],
+        "rotation_z": 0
+      },
+      "world_bounds_blender": [
+        [
+          -1.100000023841858,
+          -0.9000000357627869,
+          -2.9802322387695312e-08
+        ],
+        [
+          0.5,
+          -0.09999999403953552,
+          0.75
+        ]
+      ],
+      "collision_world_godot": [
+        {
+          "name": "DoctorDesk_Top",
+          "center": [
+            -0.30000001192092896,
+            0.7149999737739563,
+            0.5
+          ],
+          "size": [
+            1.6,
+            0.07,
+            0.8
+          ]
+        },
+        {
+          "name": "DoctorDesk_LeftPedestal",
+          "center": [
+            -0.8899999856948853,
+            0.3400000035762787,
+            0.5
+          ],
+          "size": [
+            0.38,
+            0.68,
+            0.7
+          ]
+        },
+        {
+          "name": "DoctorDesk_RightPedestal",
+          "center": [
+            0.28999996185302734,
+            0.3400000035762787,
+            0.5
+          ],
+          "size": [
+            0.38,
+            0.68,
+            0.7
+          ]
+        },
+        {
+          "name": "DoctorDesk_Modesty",
+          "center": [
+            -0.30000001192092896,
+            0.4699999988079071,
+            0.19999998807907104
+          ],
+          "size": [
+            0.8,
+            0.38,
+            0.035
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DoctorChair",
+      "dimensions_blender_m": [
+        0.6600000262260437,
+        0.673224925994873,
+        1.0399999618530273
+      ],
+      "triangles": 872,
+      "mesh_count": 2,
+      "nodes": [
+        "DoctorChair",
+        "DoctorChair_Base",
+        "DoctorChair_ExitAnchor",
+        "DoctorChair_Swivel",
+        "DoctorChair_SeatAnchor",
+        "DoctorChair_Upper"
+      ],
+      "collision_local_blender": [
+        {
+          "name": "SeatEnvelope",
+          "center": [
+            0,
+            0,
+            0.55
+          ],
+          "size": [
+            0.7,
+            0.7,
+            1.1
+          ]
+        }
+      ],
+      "placement_blender": {
+        "position": [
+          -0.3,
+          -1.4,
+          0
+        ],
+        "rotation_z": 3.141592653589793
+      },
+      "world_bounds_blender": [
+        [
+          -0.6450000405311584,
+          -1.7366124391555786,
+          -3.725290298461914e-09
+        ],
+        [
+          0.01500000897794962,
+          -1.0633875131607056,
+          1.0399999618530273
+        ]
+      ],
+      "collision_world_godot": [
+        {
+          "name": "DoctorChair_SeatEnvelope",
+          "center": [
+            -0.30000001192092896,
+            0.550000011920929,
+            1.399999976158142
+          ],
+          "size": [
+            0.7,
+            1.1,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PatientChair",
+      "dimensions_blender_m": [
+        0.47999998927116394,
+        0.46000003814697266,
+        0.9100000262260437
+      ],
+      "triangles": 616,
+      "mesh_count": 1,
+      "nodes": [
+        "PatientChair",
+        "PatientChair_Body",
+        "PatientChair_SeatAnchor"
+      ],
+      "collision_local_blender": [
+        {
+          "name": "ChairEnvelope",
+          "center": [
+            0,
+            0,
+            0.455
+          ],
+          "size": [
+            0.48,
+            0.46,
+            0.91
+          ]
+        }
+      ],
+      "placement_blender": {
+        "position": [
+          -0.3,
+          0.4,
+          0
+        ],
+        "rotation_z": 0
+      },
+      "world_bounds_blender": [
+        [
+          -0.5400000214576721,
+          0.16999998688697815,
+          0.0
+        ],
+        [
+          -0.060000017285346985,
+          0.6299999952316284,
+          0.9100000262260437
+        ]
+      ],
+      "collision_world_godot": [
+        {
+          "name": "PatientChair_ChairEnvelope",
+          "center": [
+            -0.30000001192092896,
+            0.45500001311302185,
+            -0.4000000059604645
+          ],
+          "size": [
+            0.48,
+            0.91,
+            0.46
+          ]
+        }
+      ]
+    }
+  ],
+  "doctor_rear_clearance_m": 2.2393875608444214,
+  "east_main_aisle_m": 4.476,
+  "cabinet_interaction_zone_blender": {
+    "center": [
+      -3.9,
+      0.65,
+      0
+    ],
+    "size": [
+      1.2,
+      1.4,
+      1.8
+    ]
+  },
+  "note": "Seat and exit anchors are model metadata, not gameplay animation."
+}

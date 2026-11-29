@@ -1,0 +1,86 @@
+Godot 4.7.2-stable (official)
+PASS FloorTile dimensions survive GLB
+PASS FloorTile retains FloorTile
+PASS FloorTile retains FloorTile_Surface
+PASS WallSegment dimensions survive GLB
+PASS WallSegment retains WallSegment
+PASS WallSegment retains WallSegment_Dado
+PASS WallSegment retains WallSegment_Green
+PASS WallSegment retains WallSegment_Plaster
+PASS WallSegment retains WallSegment_Skirting
+PASS WallSegment_StartTrim dimensions survive GLB
+PASS WallSegment_StartTrim retains WallSegment_StartTrim
+PASS WallSegment_StartTrim retains WallSegment_StartTrim_Dado
+PASS WallSegment_StartTrim retains WallSegment_StartTrim_Green
+PASS WallSegment_StartTrim retains WallSegment_StartTrim_Plaster
+PASS WallSegment_StartTrim retains WallSegment_StartTrim_Skirting
+PASS WallSegment_EndTrim dimensions survive GLB
+PASS WallSegment_EndTrim retains WallSegment_EndTrim
+PASS WallSegment_EndTrim retains WallSegment_EndTrim_Dado
+PASS WallSegment_EndTrim retains WallSegment_EndTrim_Green
+PASS WallSegment_EndTrim retains WallSegment_EndTrim_Plaster
+PASS WallSegment_EndTrim retains WallSegment_EndTrim_Skirting
+PASS WallSegment_BothTrim dimensions survive GLB
+PASS WallSegment_BothTrim retains WallSegment_BothTrim
+PASS WallSegment_BothTrim retains WallSegment_BothTrim_Dado
+PASS WallSegment_BothTrim retains WallSegment_BothTrim_Green
+PASS WallSegment_BothTrim retains WallSegment_BothTrim_Plaster
+PASS WallSegment_BothTrim retains WallSegment_BothTrim_Skirting
+PASS WallCorner dimensions survive GLB
+PASS WallCorner retains WallCorner
+PASS WallCorner retains WallCorner_Lower
+PASS WallCorner retains WallCorner_Upper
+PASS WallWithDoor dimensions survive GLB
+PASS WallWithDoor retains WallWithDoor
+PASS WallWithDoor retains WallWithDoor_DoorSocket
+PASS WallWithDoor retains WallWithDoor_FrameSocket
+PASS WallWithDoor retains WallWithDoor_Left_Dado
+PASS WallWithDoor retains WallWithDoor_Left_Green
+PASS WallWithDoor retains WallWithDoor_Left_Plaster
+PASS WallWithDoor retains WallWithDoor_Left_Skirting
+PASS WallWithDoor retains WallWithDoor_Lintel_Plaster
+PASS WallWithDoor retains WallWithDoor_Right_Dado
+PASS WallWithDoor retains WallWithDoor_Right_Green
+PASS WallWithDoor retains WallWithDoor_Right_Plaster
+PASS WallWithDoor retains WallWithDoor_Right_Skirting
+PASS DoorFrame dimensions survive GLB
+PASS DoorFrame retains DoorFrame
+PASS DoorFrame retains DoorFrame_Header
+PASS DoorFrame retains DoorFrame_Left
+PASS DoorFrame retains DoorFrame_Right
+PASS Door dimensions survive GLB
+PASS Door retains Door
+PASS Door retains Door_Hinge_Left
+PASS Door retains Door_Left_Glass
+PASS Door retains Door_Left_Handle_-1
+PASS Door retains Door_Left_Handle_1
+PASS Door retains Door_Left_HandlePlate_-1
+PASS Door retains Door_Left_HandlePlate_1
+PASS Door retains Door_Left_LowerPanel
+PASS Door retains Door_Left_Rail_0
+PASS Door retains Door_Left_Rail_1
+PASS Door retains Door_Left_Rail_2
+PASS Door retains Door_Left_Stile_0
+PASS Door retains Door_Left_Stile_1
+PASS Door retains Door_Hinge_Right
+PASS Door retains Door_Right_Glass
+PASS Door retains Door_Right_Handle_-1
+PASS Door retains Door_Right_Handle_1
+PASS Door retains Door_Right_HandlePlate_-1
+PASS Door retains Door_Right_HandlePlate_1
+PASS Door retains Door_Right_LowerPanel
+PASS Door retains Door_Right_Rail_0
+PASS Door retains Door_Right_Rail_1
+PASS Door retains Door_Right_Rail_2
+PASS Door retains Door_Right_Stile_0
+PASS Door retains Door_Right_Stile_1
+PASS Adjacent tiles meet without gap/overlap
+PASS Frame outer width fits 2.36 m rough opening
+PASS Convex corner joins first wall
+PASS Convex corner joins second wall
+PASS Concave trimmed horizontal wall meets corner
+PASS Concave trimmed vertical wall meets corner
+PASS Closed double door blocks player
+PASS Open doorway passes 2.40 m capsule with moving leaf collisions
+PASS Player crosses floor-tile seam without snagging
+PASS Frame header blocks above 2.50 m clear height

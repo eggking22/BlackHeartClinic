@@ -1,0 +1,785 @@
+{
+  "stage": 3,
+  "street_length_m": 60,
+  "assets": [
+    {
+      "name": "StreetLamp",
+      "dimensions_m": [
+        0.3400000035762787,
+        0.9749999940395355,
+        4.123888969421387
+      ],
+      "bounds_local": [
+        [
+          -0.17000000178813934,
+          -0.15000000596046448,
+          0.0
+        ],
+        [
+          0.17000000178813934,
+          0.824999988079071,
+          4.123888969421387
+        ]
+      ],
+      "nodes": [
+        "StreetLamp",
+        "StreetLamp_Body"
+      ],
+      "triangles": 288,
+      "mesh_count": 1,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            2.0
+          ],
+          "size": [
+            0.3,
+            0.3,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TrashBin",
+      "dimensions_m": [
+        0.41999998688697815,
+        0.41999998688697815,
+        0.7899999618530273
+      ],
+      "bounds_local": [
+        [
+          -0.20999999344348907,
+          -0.20999999344348907,
+          0.0
+        ],
+        [
+          0.20999999344348907,
+          0.20999999344348907,
+          0.7899999618530273
+        ]
+      ],
+      "nodes": [
+        "TrashBin",
+        "TrashBin_Body"
+      ],
+      "triangles": 396,
+      "mesh_count": 1,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            0.395
+          ],
+          "size": [
+            0.42,
+            0.42,
+            0.79
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bench",
+      "dimensions_m": [
+        1.5999999642372131,
+        0.5369313657283783,
+        0.9574999809265137
+      ],
+      "bounds_local": [
+        [
+          -0.800000011920929,
+          -0.25999999046325684,
+          0.0
+        ],
+        [
+          0.7999999523162842,
+          0.27693137526512146,
+          0.9574999809265137
+        ]
+      ],
+      "nodes": [
+        "Bench",
+        "Bench_Body"
+      ],
+      "triangles": 716,
+      "mesh_count": 1,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            0.48
+          ],
+          "size": [
+            1.6,
+            0.56,
+            0.96
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plant",
+      "dimensions_m": [
+        0.5750537514686584,
+        0.570517897605896,
+        1.0299999713897705
+      ],
+      "bounds_local": [
+        [
+          -0.27511298656463623,
+          -0.285258948802948,
+          0.0
+        ],
+        [
+          0.2999407649040222,
+          0.285258948802948,
+          1.0299999713897705
+        ]
+      ],
+      "nodes": [
+        "Plant",
+        "Plant_Body",
+        "Plant_Foliage"
+      ],
+      "triangles": 348,
+      "mesh_count": 2,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            0.45
+          ],
+          "size": [
+            0.5,
+            0.5,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tree",
+      "dimensions_m": [
+        1.854981541633606,
+        1.9038331508636475,
+        4.130000114440918
+      ],
+      "bounds_local": [
+        [
+          -0.8136053085327148,
+          -0.9538408517837524,
+          0.0
+        ],
+        [
+          1.0413762331008911,
+          0.949992299079895,
+          4.130000114440918
+        ]
+      ],
+      "nodes": [
+        "Tree",
+        "Tree_Body",
+        "Tree_Foliage"
+      ],
+      "triangles": 248,
+      "mesh_count": 2,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            0.04
+          ],
+          "size": [
+            0.64,
+            0.64,
+            0.08
+          ]
+        },
+        {
+          "center": [
+            0,
+            0,
+            1.5
+          ],
+          "size": [
+            0.24,
+            0.24,
+            3.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BulletinBoard",
+      "dimensions_m": [
+        1.5,
+        0.25999999046325684,
+        1.8650000095367432
+      ],
+      "bounds_local": [
+        [
+          -0.75,
+          -0.12999999523162842,
+          0.0
+        ],
+        [
+          0.75,
+          0.12999999523162842,
+          1.8650000095367432
+        ]
+      ],
+      "nodes": [
+        "BulletinBoard",
+        "BulletinBoard_Body",
+        "BulletinBoard_Lettering"
+      ],
+      "triangles": 634,
+      "mesh_count": 2,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            0.94
+          ],
+          "size": [
+            1.5,
+            0.26,
+            1.88
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UtilityPole",
+      "dimensions_m": [
+        0.3400000035762787,
+        0.949999988079071,
+        5.21999979019165
+      ],
+      "bounds_local": [
+        [
+          -0.17000000178813934,
+          -0.4749999940395355,
+          0.0
+        ],
+        [
+          0.17000000178813934,
+          0.4749999940395355,
+          5.21999979019165
+        ]
+      ],
+      "nodes": [
+        "UtilityPole",
+        "UtilityPole_Body"
+      ],
+      "triangles": 176,
+      "mesh_count": 1,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            2.6
+          ],
+          "size": [
+            0.34,
+            0.34,
+            5.2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SignBoard",
+      "dimensions_m": [
+        0.949999988079071,
+        0.23999999463558197,
+        2.619999885559082
+      ],
+      "bounds_local": [
+        [
+          -0.4749999940395355,
+          -0.11999998986721039,
+          0.0
+        ],
+        [
+          0.4749999940395355,
+          0.12000000476837158,
+          2.619999885559082
+        ]
+      ],
+      "nodes": [
+        "SignBoard",
+        "SignBoard_Body",
+        "SignBoard_Lettering"
+      ],
+      "triangles": 289,
+      "mesh_count": 2,
+      "collision_boxes": [
+        {
+          "center": [
+            0,
+            0,
+            1.3
+          ],
+          "size": [
+            0.24,
+            0.24,
+            2.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Poster",
+      "dimensions_m": [
+        0.3400000035762787,
+        0.009500000160187483,
+        0.5
+      ],
+      "bounds_local": [
+        [
+          -0.17000000178813934,
+          -0.006500000134110451,
+          0.0
+        ],
+        [
+          0.17000000178813934,
+          0.003000000026077032,
+          0.5
+        ]
+      ],
+      "nodes": [
+        "Poster",
+        "Poster_Body",
+        "Poster_Lettering"
+      ],
+      "triangles": 661,
+      "mesh_count": 2,
+      "collision_boxes": []
+    },
+    {
+      "name": "CardboardBoxes",
+      "dimensions_m": [
+        0.7299999892711639,
+        0.4234999865293503,
+        0.44200003147125244
+      ],
+      "bounds_local": [
+        [
+          -0.3400000035762787,
+          -0.2134999930858612,
+          0.0
+        ],
+        [
+          0.38999998569488525,
+          0.20999999344348907,
+          0.44200003147125244
+        ]
+      ],
+      "nodes": [
+        "CardboardBoxes",
+        "CardboardBoxes_Body"
+      ],
+      "triangles": 136,
+      "mesh_count": 1,
+      "collision_boxes": [
+        {
+          "center": [
+            0.025,
+            0,
+            0.22
+          ],
+          "size": [
+            0.73,
+            0.42,
+            0.44
+          ]
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_00",
+      "position_blender": [
+        -27,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_01",
+      "position_blender": [
+        -7,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_02",
+      "position_blender": [
+        9,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_03",
+      "position_blender": [
+        23,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_04",
+      "position_blender": [
+        -20,
+        8.42,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_05",
+      "position_blender": [
+        11,
+        8.42,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "StreetLamp",
+      "node": "StreetLamp_06",
+      "position_blender": [
+        28,
+        8.42,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_00",
+      "position_blender": [
+        -22,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_01",
+      "position_blender": [
+        -12,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_02",
+      "position_blender": [
+        16,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_03",
+      "position_blender": [
+        28,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_04",
+      "position_blender": [
+        -24,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_05",
+      "position_blender": [
+        -13,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_06",
+      "position_blender": [
+        13,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Tree",
+      "node": "Tree_07",
+      "position_blender": [
+        25,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Bench",
+      "node": "Bench_00",
+      "position_blender": [
+        -16,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Bench",
+      "node": "Bench_01",
+      "position_blender": [
+        12,
+        1.8,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Bench",
+      "node": "Bench_02",
+      "position_blender": [
+        -16,
+        8.5,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "Bench",
+      "node": "Bench_03",
+      "position_blender": [
+        20,
+        8.5,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "TrashBin",
+      "node": "TrashBin_00",
+      "position_blender": [
+        -17.3,
+        1.82,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "TrashBin",
+      "node": "TrashBin_01",
+      "position_blender": [
+        13.3,
+        1.82,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "TrashBin",
+      "node": "TrashBin_02",
+      "position_blender": [
+        -14.7,
+        8.5,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "TrashBin",
+      "node": "TrashBin_03",
+      "position_blender": [
+        21.3,
+        8.5,
+        0
+      ],
+      "rotation_z": 3.141592653589793
+    },
+    {
+      "asset": "Plant",
+      "node": "Plant_00",
+      "position_blender": [
+        -4.2,
+        1.82,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Plant",
+      "node": "Plant_01",
+      "position_blender": [
+        5.2,
+        1.82,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Plant",
+      "node": "Plant_02",
+      "position_blender": [
+        -10.5,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Plant",
+      "node": "Plant_03",
+      "position_blender": [
+        9.5,
+        8.5,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "BulletinBoard",
+      "node": "BulletinBoard_00",
+      "position_blender": [
+        -19,
+        1.86,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "UtilityPole",
+      "node": "UtilityPole_00",
+      "position_blender": [
+        -29,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "UtilityPole",
+      "node": "UtilityPole_01",
+      "position_blender": [
+        -3,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "UtilityPole",
+      "node": "UtilityPole_02",
+      "position_blender": [
+        24,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "SignBoard",
+      "node": "SignBoard_00",
+      "position_blender": [
+        -10,
+        1.88,
+        0
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Poster",
+      "node": "Poster_00",
+      "position_blender": [
+        -8.79,
+        10.135,
+        1.3
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "Poster",
+      "node": "Poster_01",
+      "position_blender": [
+        8.78,
+        10.135,
+        1.15
+      ],
+      "rotation_z": 0
+    },
+    {
+      "asset": "CardboardBoxes",
+      "node": "CardboardBoxes_00",
+      "position_blender": [
+        -6.6,
+        9.85,
+        0
+      ],
+      "rotation_z": 0
+    }
+  ],
+  "near_walk_corridor": {
+    "x": [
+      -30,
+      30
+    ],
+    "y": [
+      0.15,
+      1.45
+    ],
+    "clear_width_m": 1.3
+  },
+  "entrance_keep_clear": {
+    "x": [
+      -0.2,
+      3.2
+    ],
+    "y": [
+      0,
+      2.15
+    ]
+  },
+  "overhead_cable_min_height_m": 4.87,
+  "note": "Model and collision metadata only; Godot player integration remains stage 5. Clinic exterior remains stage 4."
+}

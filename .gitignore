@@ -1,0 +1,52 @@
+## OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+## Godot generated files
+godot/.godot/
+godot/.import/
+*.import
+godot/exported/
+godot/bin/
+godot/*.tmp
+godot/**/*.tmp
+
+## Blender and DCC caches / backups
+**/*.blend1
+**/*.blend2
+**/*.blend3
+**/*.blend4
+**/*.blend5
+**/autosave/
+**/cache/
+**/tmp/
+
+## Project runtime and generated output
+runtime/
+backups/
+builds/
+*.log
+*.tmp
+*.download-error.html
+
+## Local secrets and machine-specific settings
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+## Backend build products
+backend/target/
+backend/project/target/
+backend/.bsp/
+backend/.metals/
+backend/.idea/
+
+## Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+## Source Blender files, GLB assets, Godot scenes, backend code and art remain tracked.

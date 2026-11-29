@@ -1,0 +1,18 @@
+PASS original integration file SHA256 unchanged; all original mesh/root transforms preserved
+PASS existing 60 m street, fixed clinic doorway, furniture and three original shops preserved
+PASS new building colliders clear the near sidewalk; southern plot metadata permits future replacement
+PASS 19008 opaque geometry rays: no level/downward void from sampled sidewalk eye positions; farthest hit 70.73 m
+PASS scene geometry budget: 67861 placed triangles (<250,000), shared meshes retained
+PASS Clinic_Neighborhood.glb: named asset roots, valid glTF 2, embedded textures
+PASS Neighborhood_Background.glb: named asset roots, valid glTF 2, embedded textures
+PASS independent native asset and GLB: OchreRowHouse
+PASS independent native asset and GLB: ShutterWorkshop
+PASS independent native asset and GLB: SageResidence
+PASS independent native asset and GLB: BrickCourtyard
+PASS independent native asset and GLB: DistantRoofHouse
+PASS independent native asset and GLB: GroundSurround
+PASS independent native asset and GLB: StreetTurnExtension
+PASS independent native asset and GLB: FrontageAprons
+PASS independent native asset and GLB: SkyCloudCluster
+PASS real GLB reimport: entry, street turns and replace-on-expansion extras restored
+PENDING milestone 3: actual Godot collision/player boundaries/lighting; upper sky is intentionally open

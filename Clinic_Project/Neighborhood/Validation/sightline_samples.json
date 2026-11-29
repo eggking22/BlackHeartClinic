@@ -1,0 +1,6 @@
+{
+  "samples": 19008,
+  "misses": [],
+  "maximum_hit_distance_m": 70.73416137695312,
+  "method": "Opaque geometry rays from 22 sidewalk positions at 3 eye heights; 72 headings x 4 level/downward pitches. Upward sky is intentional. Not a substitute for runtime walkthrough."
+}

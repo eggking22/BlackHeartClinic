@@ -1,0 +1,4 @@
+Route samples=1984 ground_misses=0 obstructions=0
+DoctorChair_SeatAnchor_001 world=(-0.6, 0.51, 2.535)
+PatientChair_SeatAnchor_001 world=(-0.6, 0.47, 0.75)
+Route geometry only. See qa.txt for animation and chair checks.

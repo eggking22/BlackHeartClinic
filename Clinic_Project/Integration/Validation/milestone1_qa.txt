@@ -1,0 +1,21 @@
+PASS WallWithWindow: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicAwning: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicSign: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicFacadeTrim: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicThreshold: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS CeilingTile: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS RoofTile: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS CeilingLight: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicRoofEdge: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS ClinicCeilingTrim: independent native file, dimensions, applied mesh transforms, packed textures and GLB names
+PASS room: 24 floor tiles = 6 x 4 m; 24 ceiling undersides at 4.00 m
+PASS preserved 60 m street and fixed entrance (1.5, 0, 0)
+PASS furniture fits room; doctor rear >= 1.00 m; east aisle >= 1.20 m
+PASS threshold flush with floor and near sidewalk; awning clearance >= 2.70 m
+PASS ceiling and roof are separate, visible in saved model, independently hideable
+PASS both door leaves: 0..100 degree inward sweep, no furniture or leaf overlap
+PASS geometric route: 0.50 m diameter / 1.80 m tall player envelope from chair exit to sidewalk with doors open
+PASS Clinic_Integrated.glb: valid glTF2, named hierarchy, preserved hinges/swivel, embedded images
+PASS Clinic_Street_Integrated.glb: valid glTF2, named hierarchy, preserved hinges/swivel, embedded images
+PASS actual Blender GLB reimport: entry coordinates, 24 ceiling modules, chair swivel, embedded textures restored
+PENDING: neighbourhood enclosure and actual Godot movement/collision tests belong to later approved milestones

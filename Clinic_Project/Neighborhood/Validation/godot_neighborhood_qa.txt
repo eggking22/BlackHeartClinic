@@ -1,0 +1,69 @@
+Godot 4.7.2-stable (official)
+PASS Imported clinic doorway has its original name
+PASS Imported furniture remains independent
+PASS Two independent moving door-leaf colliders
+PASS Player diameter 0.50 m, height 1.80 m, eye 1.65 m
+PASS Simple box collision count remains bounded: 348
+PASS All background buildings and ground have actual physics bodies: 44 checked, 0 missing
+PASS Player settles on clinic floor without falling through
+PASS Closed door blocks passage (z=0.302)
+PASS 0..100 degree leaf sweep clears frame and other world collision after inward hinge mounting
+PASS Door opens over physics frames to 100 degrees
+PASS Player crosses flush threshold onto near sidewalk
+PASS Player returns through doorway into clinic
+PASS 2.40 m tall test capsule fits 2.50 m entrance
+PASS West wall blocks player
+PASS East wall blocks player
+PASS Rear wall blocks player
+PASS Window wall cannot be walked through
+PASS Independent ceiling physically stops capsule at 4 m
+PASS Desk blocks player
+PASS Medicine cabinet leaves a usable interaction front
+PASS Patient chair blocks player (x=-1.091)
+PASS Doctor chair blocks player
+PASS Actual player walks from chair exit, behind chair, through east aisle and doorway
+PASS Full east sidewalk traversal reaches physical endpoint barrier
+PASS Full west sidewalk traversal reaches physical endpoint barrier
+PASS Cross road and climb opposite curb at x=-26.0
+PASS Return across road and climb clinic-side curb at x=-26.0
+PASS Cross road and climb opposite curb at x=-18.0
+PASS Return across road and climb clinic-side curb at x=-18.0
+PASS Cross road and climb opposite curb at x=1.5
+PASS Return across road and climb clinic-side curb at x=1.5
+PASS Cross road and climb opposite curb at x=10.5
+PASS Return across road and climb clinic-side curb at x=10.5
+PASS Cross road and climb opposite curb at x=26.0
+PASS Return across road and climb clinic-side curb at x=26.0
+PASS Road/far sidewalk continuous to endpoint: z=-5.15 side=-1
+PASS Road/far sidewalk continuous to endpoint: z=-5.15 side=1
+PASS Road/far sidewalk continuous to endpoint: z=-9.10 side=-1
+PASS Road/far sidewalk continuous to endpoint: z=-9.10 side=1
+PASS Diagonal approach cannot escape between far building and endpoint
+PASS Diagonal approach cannot escape between far building and endpoint
+PASS Building frontage/joint stops player without falling at x=-27.0
+PASS Building frontage/joint stops player without falling at x=-21.0
+PASS Building frontage/joint stops player without falling at x=-15.0
+PASS Building frontage/joint stops player without falling at x=-9.0
+PASS Building frontage/joint stops player without falling at x=-5.0
+PASS Building frontage/joint stops player without falling at x=-3.0
+PASS Building frontage/joint stops player without falling at x=1.0
+PASS Building frontage/joint stops player without falling at x=3.0
+PASS Building frontage/joint stops player without falling at x=7.0
+PASS Building frontage/joint stops player without falling at x=9.0
+PASS Building frontage/joint stops player without falling at x=15.0
+PASS Building frontage/joint stops player without falling at x=21.0
+PASS Building frontage/joint stops player without falling at x=27.0
+PASS Ground support under road, curbs and both building fronts: 1190 samples, 0 gaps
+PASS Bench has physical collision
+PASS Trash bin has physical collision
+PASS Tree has physical collision
+PASS Street lamp has physical collision
+PASS Closing pauses instead of clipping through player in leaf sweep
+PASS Door does not push/teleport the waiting player
+PASS Closing resumes once player steps clear
+PASS Opening also pauses for player in leaf sweep
+PASS Opening resumes when sweep clears
+PASS Door cannot be operated from across street segment
+PASS Near doorway gaze activates the same interaction used by E
+PASS Interactive close request reaches closed pose
+PASS No fall-recovery teleport was used to pass movement tests

@@ -1,0 +1,15 @@
+PASS StreetLamp: independent origin, applied transforms, native model and named GLB
+PASS TrashBin: independent origin, applied transforms, native model and named GLB
+PASS Bench: independent origin, applied transforms, native model and named GLB
+PASS Plant: independent origin, applied transforms, native model and named GLB
+PASS Tree: independent origin, applied transforms, native model and named GLB
+PASS BulletinBoard: independent origin, applied transforms, native model and named GLB
+PASS UtilityPole: independent origin, applied transforms, native model and named GLB
+PASS SignBoard: independent origin, applied transforms, native model and named GLB
+PASS Poster: independent origin, applied transforms, native model and named GLB
+PASS CardboardBoxes: independent origin, applied transforms, native model and named GLB
+PASS near sidewalk: continuous 1.30 m collision-free corridor
+PASS clinic approach: x=-0.2..3.2 kept clear across near sidewalk
+PASS near-side prop collision envelopes do not overlap
+PASS cables: actual geometry stays above 4.80 m
+PASS existing 60 m road, clinic entrance anchor and three closed shops preserved

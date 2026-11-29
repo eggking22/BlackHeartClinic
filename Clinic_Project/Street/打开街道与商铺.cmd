@@ -1,0 +1,2 @@
+@echo off
+start "" "E:\software\blender-4.5.17-windows-x64\blender.exe" "%~dp0Street_Stage2.blend"

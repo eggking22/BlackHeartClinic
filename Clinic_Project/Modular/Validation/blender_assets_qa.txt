@@ -1,0 +1,14 @@
+PASS FloorTile: native scene, names, origin, applied transforms, packed textures
+PASS WallSegment: native scene, names, origin, applied transforms, packed textures
+PASS WallSegment_StartTrim: native scene, names, origin, applied transforms, packed textures
+PASS WallSegment_EndTrim: native scene, names, origin, applied transforms, packed textures
+PASS WallSegment_BothTrim: native scene, names, origin, applied transforms, packed textures
+PASS WallCorner: native scene, names, origin, applied transforms, packed textures
+PASS WallWithDoor: native scene, names, origin, applied transforms, packed textures
+PASS DoorFrame: native scene, names, origin, applied transforms, packed textures
+PASS Door: native scene, names, origin, applied transforms, packed textures
+PASS DoorWood.png: equal opposing border pixels
+PASS FloorWood.png: equal opposing border pixels
+PASS GreenWainscot.png: equal opposing border pixels
+PASS OldPlaster.png: equal opposing border pixels
+PASS specification: 4 m walls; 2.20 x 2.50 m clear entrance

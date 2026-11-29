@@ -1,0 +1,142 @@
+{
+  "stage": 2,
+  "street_length_m": 60,
+  "shop_count": 3,
+  "frontage_width_m": 18,
+  "front_line_blender_y": 10.15,
+  "assets": [
+    {
+      "name": "GroceryStoreFacade",
+      "building_size_m": [
+        6,
+        5,
+        3.8
+      ],
+      "origin": "front bottom center",
+      "front": "Blender -Y / Godot +Z",
+      "non_enterable": true,
+      "display_depth_m": 0.6,
+      "description": "Faded timber sign; stocked shallow shop window; two cartons; closed entrance",
+      "placement_blender": [
+        -6,
+        10.15,
+        0
+      ],
+      "nodes": [
+        "GroceryStoreFacade",
+        "GroceryStoreFacade_ClosedDoor",
+        "GroceryStoreFacade_Display",
+        "GroceryStoreFacade_Glazing",
+        "GroceryStoreFacade_Lettering",
+        "GroceryStoreFacade_Shell",
+        "GroceryStoreFacade_Shopfront"
+      ],
+      "triangles": 3486,
+      "mesh_count": 6,
+      "collision_boxes": [
+        {
+          "name": "GroceryStoreFacade_Blocker",
+          "center": [
+            0,
+            2.5,
+            1.9
+          ],
+          "size": [
+            6,
+            5,
+            3.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RestaurantFacade",
+      "building_size_m": [
+        6,
+        5,
+        4.4
+      ],
+      "origin": "front bottom center",
+      "front": "Blender -Y / Godot +Z",
+      "non_enterable": true,
+      "display_depth_m": 0.6,
+      "description": "Brick-red facade; striped canopy; two shallow table/chair displays; closed central door",
+      "placement_blender": [
+        0,
+        10.15,
+        0
+      ],
+      "nodes": [
+        "RestaurantFacade",
+        "RestaurantFacade_ClosedDoor",
+        "RestaurantFacade_Display",
+        "RestaurantFacade_Glazing",
+        "RestaurantFacade_Lettering",
+        "RestaurantFacade_Shell",
+        "RestaurantFacade_Shopfront"
+      ],
+      "triangles": 2847,
+      "mesh_count": 6,
+      "collision_boxes": [
+        {
+          "name": "RestaurantFacade_Blocker",
+          "center": [
+            0,
+            2.5,
+            2.2
+          ],
+          "size": [
+            6,
+            5,
+            4.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BarberShopFacade",
+      "building_size_m": [
+        6,
+        5,
+        4.05
+      ],
+      "origin": "front bottom center",
+      "front": "Blender -Y / Godot +Z",
+      "non_enterable": true,
+      "display_depth_m": 0.6,
+      "description": "Grey-green facade; vintage lettering and striped pole; two display barber chairs; closed right door",
+      "placement_blender": [
+        6,
+        10.15,
+        0
+      ],
+      "nodes": [
+        "BarberShopFacade",
+        "BarberShopFacade_ClosedDoor",
+        "BarberShopFacade_Display",
+        "BarberShopFacade_Glazing",
+        "BarberShopFacade_Lettering",
+        "BarberShopFacade_Shell",
+        "BarberShopFacade_Shopfront"
+      ],
+      "triangles": 2546,
+      "mesh_count": 6,
+      "collision_boxes": [
+        {
+          "name": "BarberShopFacade_Blocker",
+          "center": [
+            0,
+            2.5,
+            2.025
+          ],
+          "size": [
+            6,
+            5,
+            4.05
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Opaque background mass and full-building blocker; display wells only 0.6 m deep. No enterable interiors. Gameplay restrictions tested in stage 5."
+}

@@ -1,0 +1,26 @@
+对后端的修改：
+类型系统简化，
+重构consultation 的整个object文件夹中的对象，
+final case class Consultation(
+    id: String,
+    patientId: String,
+    caseId: String,
+    emotion: PatientEmotion,
+    status: ConsultationStatus,
+    dialogueHistory: List[DialogueMessage],
+    dialogueCount: Int,
+    treatmentEvaluation: Option[TreatmentEvaluation],
+    cashChange: BigDecimal,
+    reputationChange: Double,
+    settled: Boolean = false,
+    closedDay: Option[Int] = None,
+    followUpCompleted: Boolean = false
+)
+例如这个例子，consultation对象里不应该有caseid，应该只保存这次谈话的内容，去掉   （ settled: Boolean = false,    dialogueCount: Int,  （因为可以被计算得到）   去掉status: ConsultationStatus,）
+因为这样不稳定，consultation尽量是一个静态的对象。       closedDay: Option[Int] = None,需要记录当前是第几天即可。    followUpCompleted: Boolean = false这句也删掉，consultation仅保存单次的聊天状态。
+ 并筛选这个object列表里，那几个文件是值得直接被删掉或替换的
+
+
+要对建模进行修正。
+
+我要有一个后台控制器，能够实时看到患者的属性，医闹概率。
