@@ -1,0 +1,134 @@
+[
+  {
+    "id": "TerracottaPlant",
+    "label": "陶土盆栽",
+    "width": 1,
+    "depth": 1,
+    "area": 1,
+    "decoration": 2,
+    "reputation": 0,
+    "price": 100,
+    "seats": 0
+  },
+  {
+    "id": "ReadingStand",
+    "label": "立式阅读架",
+    "width": 1,
+    "depth": 1,
+    "area": 1,
+    "decoration": 2,
+    "reputation": 0.5,
+    "price": 180,
+    "seats": 0
+  },
+  {
+    "id": "WaitingPair",
+    "label": "双人候诊椅",
+    "width": 1.5,
+    "depth": 1,
+    "area": 1.5,
+    "decoration": 3,
+    "reputation": 0.5,
+    "price": 250,
+    "seats": 2
+  },
+  {
+    "id": "WaterStation",
+    "label": "饮水台",
+    "width": 1,
+    "depth": 1.5,
+    "area": 1.5,
+    "decoration": 2,
+    "reputation": 1,
+    "price": 350,
+    "seats": 0
+  },
+  {
+    "id": "WaitingBench",
+    "label": "三人候诊长椅",
+    "width": 2,
+    "depth": 1,
+    "area": 2,
+    "decoration": 4,
+    "reputation": 1,
+    "price": 400,
+    "seats": 3
+  },
+  {
+    "id": "WoodDisplay",
+    "label": "木质展示柜",
+    "width": 2,
+    "depth": 1,
+    "area": 2,
+    "decoration": 5,
+    "reputation": 0,
+    "price": 450,
+    "seats": 0
+  },
+  {
+    "id": "PlantTrough",
+    "label": "大型绿植花槽",
+    "width": 2,
+    "depth": 1.5,
+    "area": 3.0,
+    "decoration": 7,
+    "reputation": 0,
+    "price": 600,
+    "seats": 0
+  },
+  {
+    "id": "Aquarium",
+    "label": "复古水族柜",
+    "width": 2,
+    "depth": 2,
+    "area": 4,
+    "decoration": 9,
+    "reputation": 0,
+    "price": 900,
+    "seats": 0
+  },
+  {
+    "id": "KidsReading",
+    "label": "儿童阅读角",
+    "width": 2,
+    "depth": 2.5,
+    "area": 5.0,
+    "decoration": 6,
+    "reputation": 2,
+    "price": 1000,
+    "seats": 2
+  },
+  {
+    "id": "SofaSet",
+    "label": "舒适候诊沙发组",
+    "width": 3,
+    "depth": 2,
+    "area": 6,
+    "decoration": 10,
+    "reputation": 1.5,
+    "price": 1200,
+    "seats": 3
+  },
+  {
+    "id": "HealthReading",
+    "label": "社区健康阅读区",
+    "width": 4,
+    "depth": 2,
+    "area": 8,
+    "decoration": 10,
+    "reputation": 3,
+    "price": 1600,
+    "seats": 3
+  },
+  {
+    "id": "GreenLounge",
+    "label": "室内绿植休息区",
+    "width": 4,
+    "depth": 2.5,
+    "area": 10.0,
+    "decoration": 15,
+    "reputation": 2,
+    "price": 2000,
+    "seats": 3
+  }
+]
