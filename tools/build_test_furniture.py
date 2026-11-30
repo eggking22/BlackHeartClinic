@@ -95,3 +95,7 @@ scene.world.color=(.35,.35,.35);scene.render.resolution_x=1600;scene.render.reso
 bpy.ops.wm.save_as_mainfile(filepath=str(SRC/'Collection.blend'));scene.render.filepath=str(SRC/'Collection.png');bpy.ops.render.render(write_still=True)
 print('FURNITURE_ASSETS_OK',len(records))
 
+
+# Write a normal openable Blender file with the asset scene active (library files
+# otherwise open an empty default scene). Also generate shop thumbnails.
+exec(compile((BASE/'tools/render_furniture_thumbnails.py').read_text(encoding='utf8-sig'),str(BASE/'tools/render_furniture_thumbnails.py'),'exec'))

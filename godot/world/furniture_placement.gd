@@ -30,14 +30,7 @@ func _ready() -> void:
 		items.append({"node":node,"label":s[1],"size":s[2],"origin":s[3],"turn":s[4]})
 		apply_item(items.size()-1,s[3],s[4])
 	for spec in JSON.parse_string(FileAccess.get_file_as_string("res://assets/test_furniture/catalog.json")):
-		var node: Node3D = load("res://assets/test_furniture/%s.glb" % spec.id).instantiate()
-		node.name = "Clinic_" + spec.id
-		world.add_child(node)
-		# Collisions follow the visible modules, leaving seat approach space free.
-		for mesh in node.find_children("*", "MeshInstance3D", true, false):
-			mesh.create_convex_collision()
-		items.append({"node":node,"label":spec.label,"size":Vector2(spec.width,spec.depth),"origin":Vector2.ZERO,"turn":0,"stored":true,"decoration":spec.decoration,"reputation":spec.reputation,"price":spec.price})
-		set_stored(items.size()-1, true)
+		add_catalog_item(spec, spec.id)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	panel = PanelContainer.new()
@@ -93,13 +86,20 @@ func apply_item(index: int, at: Vector2, rotation: int) -> void:
 func serialize_items() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for item in items:
-		result.append({"id":str(item.node.name).replace("Clinic_", ""), "x":item.origin.x, "z":item.origin.y, "turn":item.turn, "stored":item.get("stored",false)})
+		result.append({"id":item_id(item), "x":item.origin.x, "z":item.origin.y, "turn":item.turn, "stored":item.get("stored",false)})
 	return result
 
 func restore_items(records: Array) -> void:
+	var catalog: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/test_furniture/catalog.json"))
 	for record in records:
+		var id := str(record.get("id",""))
+		if not items.any(func(item): return item_id(item) == id):
+			for spec in catalog:
+				if spec.id == id.get_slice("#",0):
+					add_catalog_item(spec,id)
+					break
 		for index in items.size():
-			if str(items[index].node.name).replace("Clinic_", "") == str(record.get("id", "")):
+			if item_id(items[index]) == str(record.get("id", "")):
 				apply_item(index, Vector2(float(record.get("x", items[index].origin.x)), float(record.get("z", items[index].origin.y))), int(record.get("turn", items[index].turn)))
 				set_stored(index,bool(record.get("stored",false)))
 				break
@@ -182,6 +182,7 @@ func finish() -> void:
 	cancel_preview()
 	if is_instance_valid(overlay): overlay.queue_free()
 	world.panel.visible = world.building
+	world.refresh_ui()
 
 func start() -> void:
 	if not world.building: world.toggle_build()
@@ -237,7 +238,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_F:
 			if active: finish()
-			else: start()
+			else:
+				if not world.building: world.toggle_build()
+				world.build_menu.tabs.current_tab = 2
+				world.refresh_ui()
 			get_viewport().set_input_as_handled()
 		elif active and event.physical_keycode == KEY_B:
 			finish()
@@ -258,6 +262,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			label.text = "家具已放置，可继续选择其他家具。"
 			if world.has_method("save_world_state"): world.save_world_state.call_deferred()
 			refresh_buttons()
+			finish()
 		get_viewport().set_input_as_handled()
 
 func set_stored(index: int, stored: bool) -> void:
@@ -289,7 +294,7 @@ func bonuses() -> Dictionary:
 	var reputation := 0.0
 	for item in items:
 		if item.get("stored",false) or not layout_legal(items.find(item)): continue
-		var id := str(item.node.name).replace("Clinic_", "").get_slice("#",0)
+		var id := item_id(item).get_slice("#",0)
 		var count := int(counts.get(id,0))
 		var factor := 1.0 if count == 0 else (0.5 if count == 1 else 0.0)
 		counts[id] = count+1
@@ -308,3 +313,14 @@ func layout_legal(index: int) -> bool:
 	for i in items.size():
 		if i != index and not items[i].get("stored",false) and rect.intersects(rect_at(i,items[i].origin,items[i].turn)): return false
 	return true
+
+func add_catalog_item(spec: Dictionary, id: String) -> void:
+	var node: Node3D = load("res://assets/test_furniture/%s.glb" % spec.id).instantiate()
+	node.name = "Clinic_" + id
+	world.add_child(node)
+	for mesh in node.find_children("*", "MeshInstance3D", true, false): mesh.create_convex_collision()
+	items.append({"node":node,"id":id,"label":spec.label,"size":Vector2(spec.width,spec.depth),"origin":Vector2.ZERO,"turn":0,"stored":true,"decoration":spec.decoration,"reputation":spec.reputation,"price":spec.price})
+	set_stored(items.size()-1,true)
+
+func item_id(item: Dictionary) -> String:
+	return str(item.get("id",str(item.node.name).replace("Clinic_", "")))

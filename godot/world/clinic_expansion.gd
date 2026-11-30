@@ -13,6 +13,7 @@ var building := false
 var panel: PanelContainer
 var info: Label
 var grid: GridContainer
+var build_menu: Node
 var saved_camera: Transform3D
 var marker: MeshInstance3D
 var edges := 0
@@ -181,60 +182,20 @@ func rebuild() -> void:
 	refresh_ui()
 
 func make_ui() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	panel = PanelContainer.new()
-	panel.position = Vector2(880,20)
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(.10,.13,.11,.96)
-	panel.add_theme_stylebox_override("panel",panel_style)
-	layer.add_child(panel)
-	var stack := VBoxContainer.new()
-	panel.add_child(stack)
-	info = Label.new()
-	stack.add_child(info)
-	var label := Label.new()
-	label.text = "上方为北侧街道（不可扩建）\n绿色：可扩建  米色：已有  灰色：未连通\n鼠标悬停预览，点击扩建。原有 24 格不能撤销。"
-	stack.add_child(label)
-	grid = GridContainer.new()
-	grid.columns = 18
-	stack.add_child(grid)
-	for z in range(12):
-		for x in range(-9,9):
-			var cell := Vector2i(x,z)
-			var button := Button.new()
-			button.custom_minimum_size = Vector2(30,28)
-			button.set_meta("cell",cell)
-			button.pressed.connect(func(): purchase_expansion(cell))
-			button.mouse_entered.connect(func():
-				marker.position = Vector3(cell.x+.5,.04,cell.y+.5)
-				marker.visible = allowed(cell))
-			button.mouse_exited.connect(func(): marker.hide())
-			grid.add_child(button)
-	var back := Button.new()
-	back.text = "撤销上一次扩建"
-	back.pressed.connect(request_undo_expansion)
-	stack.add_child(back)
-	var close := Button.new()
-	close.text = "返回第一人称（B）"
-	close.pressed.connect(toggle_build)
-	stack.add_child(close)
-	panel.hide()
+	build_menu = load("res://world/build_menu.gd").new()
+	add_child(build_menu)
+	panel = build_menu.panel
+	info = build_menu.summary
+	grid = build_menu.land_grid
 
 func refresh_ui() -> void:
-	var next_cost := (history.size() + 1) * 100
-	var cash := float(game_state.get("finance", {}).get("cash", 0.0))
-	info.text = "诊所 %d m² · 已扩建 %d 格 · 下块 ¥%d · 现金 ¥%.0f" % [tiles.size(),history.size(),next_cost,cash]
-	for button in grid.get_children():
-		var cell: Vector2i = button.get_meta("cell")
-		button.disabled = not allowed(cell)
-		button.text = "■" if tiles.has(cell) else ("+" if allowed(cell) else "·")
-		button.modulate = Color(.85,.78,.5) if tiles.has(cell) else (Color(.3,1,.5) if allowed(cell) else Color(.4,.4,.4))
+	if build_menu: build_menu.refresh()
 
 func toggle_build() -> void:
 	building = not building
 	status.visible = not building
 	panel.visible = building
+	if building: refresh_ui()
 	marker.hide()
 	for roof in roofs: roof.visible = not building
 	if building:
@@ -305,6 +266,7 @@ func connect_game_session() -> void:
 	apply_game_state(game_state)
 	apply_world_state(stored_world)
 	world_ready = true
+	build_menu.load_catalog.call_deferred()
 	# 兼容此前已开业但因患者脚本错误而没有成功生成可视角色的旧存档。
 	if business_open and patient_actors.is_empty(): restore_or_spawn_first_patient.call_deferred()
 	write_profile()
@@ -411,11 +373,14 @@ func purchase_expansion(cell: Vector2i) -> void:
 	if not allowed(cell):
 		show_hint("位置不合法：请选择相邻的东、西或南侧地块。")
 		return
+	while saving_world: await get_tree().process_frame
+	await save_world_state()
+	if not api.last_error.is_empty(): return
 	var result: Variant = await api.call_api("world", "purchaseexpansion", {"gameId":game_id, "cell":{"x":cell.x,"z":cell.y}})
 	if result == null:
 		show_hint(api.last_error if not api.last_error.is_empty() else "扩建失败。")
 		return
-	apply_game_state(game_state.merged({"finance":game_state.get("finance", {}).merged({"cash":result.cash})}, true))
+	apply_game_state(game_state.merged({"finance":game_state.get("finance", {}).merged({"cash":result.cash},true)}, true))
 	apply_world_state(result.world)
 	show_hint("已购买 1 m² 地块，花费 ¥%s" % result.cost)
 
@@ -431,11 +396,14 @@ func request_undo_expansion() -> void:
 	if p.x > cell.x-.4 and p.x < cell.x+1.4 and p.z > cell.y-.4 and p.z < cell.y+1.4:
 		show_hint("无法撤销：请先离开最后扩建地块。")
 		return
+	while saving_world: await get_tree().process_frame
+	await save_world_state()
+	if not api.last_error.is_empty(): return
 	var result: Variant = await api.call_api("world", "undoexpansion", {"gameId":game_id})
 	if result == null:
 		show_hint(api.last_error if not api.last_error.is_empty() else "撤销失败。")
 		return
-	apply_game_state(game_state.merged({"finance":game_state.get("finance", {}).merged({"cash":result.cash})}, true))
+	apply_game_state(game_state.merged({"finance":game_state.get("finance", {}).merged({"cash":result.cash},true)}, true))
 	apply_world_state(result.world)
 	show_hint("已撤销最后地块，退回 ¥%s" % result.cost)
 
@@ -1193,3 +1161,22 @@ func _physics_process(delta: float) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		write_profile()
+
+func purchase_furniture(product_id: String, request_id: String) -> bool:
+	if not world_ready:
+		show_hint("经营存档尚未连接，请稍后重试。")
+		return false
+	while saving_world: await get_tree().process_frame
+	await save_world_state()
+	if not api.last_error.is_empty(): return false
+	var result: Variant = await api.call_api("world","purchasefurniture",{"gameId":game_id,"productId":product_id,"requestId":request_id})
+	if result == null:
+		show_hint(api.last_error)
+		return false
+	game_state.finance.cash = result.cash
+	furniture_placement.restore_items(result.world.furniture)
+	apply_game_state(game_state)
+	write_profile()
+	refresh_ui()
+	show_hint("家具已购入仓库，摆放后才会生效。")
+	return true
