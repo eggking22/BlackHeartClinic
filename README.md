@@ -87,3 +87,5 @@ Blender 便携配置依据：https://docs.blender.org/manual/en/latest/advanced/
 仓库状态随世界存档保存；旧家具记录缺少 `stored` 字段时按已摆放读取。连续操作遇到进行中的保存会再排一次保存，避免最后一次收纳被跳过。未手工批量改写现有存档。
 
 验证：Blender 构建检查 12 件模型全部位于声明占地内；Godot `test_furniture.gd` 和 `placement_qa.gd` 通过（测试场景禁用玩家存档读写）；Scala `FurnitureRulesSuite`、`FurniturePersistenceSuite`、`ConsultationRefactorSuite` 共 8 项通过。数据库验证明确使用 E 盘 55432 端口，临时数据在事务结束时回滚，覆盖真实小费入账、重复结算及摆放/收纳不增加永久声誉。
+
+收尾验收补充：真实 HTTP 测试发现并修复首次读取世界时尝试写只读连接的问题。`tools/Test-TestFurniture.ps1` 使用临时存档验证首次加载、12 件入库、摆放收益、基础声誉保持、收纳撤销、重载保存，结束后删除临时档；已在独立 18081 端口后端通过。Godot 实际渲染的仓库页面已检查。

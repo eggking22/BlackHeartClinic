@@ -85,8 +85,8 @@ object ClinicWorldOperations:
     WorldStateTable.find(connection, gameId).flatMap {
       case Some(value) => IO.pure(value)
       case None =>
-        val initial = ClinicWorldState.initial(Instant.now().toString)
-        WorldStateTable.save(connection, gameId, initial).as(initial)
+        // LoadClinicWorld is a read-only API. Persist only on an explicit write.
+        IO.pure(ClinicWorldState.initial(Instant.now().toString))
     }
 
   private def sameLayout(left: ClinicWorldState, right: ClinicWorldState): Boolean =
@@ -101,4 +101,3 @@ object ClinicWorldOperations:
     else if state.patients.count(_.stage == "seated") > 1 || state.patients.count(_.stage == "queue") > 5 || state.patients.exists(item => !allowedStages.contains(item.stage)) then
       IO.raiseError(HttpError.BadRequest("患者队列数据不合法。"))
     else IO.pure(state.copy(savedAt = Instant.now().toString))
-

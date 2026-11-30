@@ -37,7 +37,11 @@ func run() -> void:
 	check(f.items[4].stored and f.bonuses().decoration==0,"save restores storage")
 	f.start();f.select_item(5)
 	check(is_instance_valid(f.ghost),"warehouse preview")
+	if "--preview" in OS.get_cmdline_user_args():
+		f.set_process(false)
+		for i in 10: await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("E:/BlackHeartClinic/runtime/task-furniture/warehouse.png")
 	f.store_selected();f.finish()
 	print("TEST_FURNITURE_COMPLETE failures=",failures)
 	quit(failures)
-
