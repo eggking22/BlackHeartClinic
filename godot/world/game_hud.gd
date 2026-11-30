@@ -8,9 +8,15 @@ var status: Label
 var prompt: Label
 var clock: Label
 var pause_panel: PanelContainer
-var minute := 9 * 60 + 40
-var elapsed := 0.0
 var font: SystemFont
+var day_label: Label
+var cash_label: Label
+var income_label: Label
+var reputation_label: Label
+var reputation_bar: ProgressBar
+var business_label: Label
+var furniture_label: Label
+var base_reputation := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -75,29 +81,32 @@ func build() -> void:
 	var left_box := VBoxContainer.new()
 	left.add_child(left_box)
 	left_box.add_child(text("仁心诊所",27))
-	var day := text("DAY 1",19,Color("34535e"))
-	day.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	left_box.add_child(day)
+	day_label = text("DAY 1",19,Color("34535e"))
+	day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	left_box.add_child(day_label)
 	var money := HBoxContainer.new()
 	left_box.add_child(money)
-	var cash := text("现金\n¥ 557.5",21)
-	cash.custom_minimum_size.x = 156
-	money.add_child(cash)
-	money.add_child(text("今日收入\n+ ¥ 57.5",21))
-	left_box.add_child(text("诊所声誉                         40 / 100",17))
-	var bar := ProgressBar.new()
-	bar.value = 40
-	bar.show_percentage = false
-	bar.custom_minimum_size.y = 17
-	left_box.add_child(bar)
-	status = text("经营中 · B 扩建 · F 家具",14,Color("45656b"))
+	cash_label = text("现金\n¥ 0",21)
+	cash_label.custom_minimum_size.x = 156
+	money.add_child(cash_label)
+	income_label = text("今日收入\n+ ¥ 0",21)
+	money.add_child(income_label)
+	reputation_label = text("诊所声誉                         0 / 100",17)
+	left_box.add_child(reputation_label)
+	reputation_bar = ProgressBar.new()
+	reputation_bar.show_percentage = false
+	reputation_bar.custom_minimum_size.y = 17
+	left_box.add_child(reputation_bar)
+	furniture_label = text("装饰度 0 · 小费 ×1.00 · 家具声誉 +0",14)
+	left_box.add_child(furniture_label)
+	status = text("B 扩建 · F 家具 · E 坐下 / 起身",14,Color("45656b"))
 	world.status = status
 	left_box.add_child(status)
 
 	var nav := drawer(root, Vector2(385,18))
 	var nav_box := HBoxContainer.new()
 	nav.add_child(nav_box)
-	for spec in [["✚\n接诊", func(): world.show_hint("接诊模块将在经营界面中开放")], ["⚕\n药房", func(): world.show_hint("药房模块将在经营界面中开放")], ["♟\n员工", func(): world.show_hint("员工模块将在经营界面中开放")], ["¥\n财务", func(): world.show_hint("财务模块将在经营界面中开放")], ["▣\n扩建", open_expansion]]:
+	for spec in [["✚\n接诊", func(): world.open_management_panel("consultation")], ["⚕\n药房", func(): world.open_management_panel("pharmacy")], ["♟\n员工", func(): world.open_management_panel("staff")], ["¥\n财务", func(): world.open_management_panel("finance")], ["▣\n扩建", open_expansion]]:
 		nav_box.add_child(menu_button(spec[0], spec[1]))
 
 	var right := drawer(root, Vector2(1060,18))
@@ -110,9 +119,9 @@ func build() -> void:
 	clock = text("09:40",44,Color("ffffff"))
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	right_box.add_child(clock)
-	var open := text("●  正在营业",20,Color("a7e49b"))
-	open.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	right_box.add_child(open)
+	business_label = text("●  准备中",20,Color("e4d4a1"))
+	business_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	right_box.add_child(business_label)
 	right.add_theme_stylebox_override("panel", style(Color(.17,.28,.30,.93), Color("7a999d"), 12))
 
 	var settings := menu_button("⚙  设置", toggle_pause)
@@ -174,10 +183,27 @@ func menu() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://world/MainMenu.tscn")
 
-func _process(delta: float) -> void:
-	if paused: return
-	elapsed += delta
-	if elapsed >= 1.0:
-		minute = (minute + int(elapsed)) % (24*60)
-		elapsed = 0.0
-		clock.text = "%02d:%02d" % [minute / 60, minute % 60]
+func _process(_delta: float) -> void:
+	if world.get("furniture_placement") == null: return
+	var bonus: Dictionary = world.furniture_placement.bonuses()
+	furniture_label.text = "装饰度 %.1f · 小费 ×%.3f\n家具声誉 +%.1f" % [bonus.decoration,bonus.tipMultiplier,bonus.reputation]
+	var effective := minf(100.0,base_reputation+float(bonus.reputation))
+	reputation_label.text = "诊所声誉                         %.1f / 100" % effective
+	reputation_bar.value = effective
+
+func set_game_state(state: Dictionary, is_open: bool) -> void:
+	if state.is_empty(): return
+	var minute := int(state.get("currentMinute", 510))
+	var cash := float(state.get("finance", {}).get("cash", 0.0))
+	var reputation := float(state.get("reputation", {}).get("score", 0.0))
+	base_reputation = reputation
+	var raw_flow: Variant = state.get("finance", {}).get("cashFlow", {})
+	var flow: Dictionary = raw_flow if raw_flow is Dictionary else {}
+	day_label.text = "DAY %d" % int(state.get("currentDay", 1))
+	cash_label.text = "现金\n¥ %.0f" % cash
+	income_label.text = "今日收入\n+ ¥ %.0f" % float(flow.get("income", 0.0))
+	reputation_label.text = "诊所声誉                         %.0f / 100" % reputation
+	reputation_bar.value = reputation
+	clock.text = "%02d:%02d" % [minute / 60, minute % 60]
+	business_label.text = "●  正在营业" if is_open else "●  准备 / 打烊"
+	business_label.add_theme_color_override("font_color", Color("a7e49b") if is_open else Color("e4d4a1"))

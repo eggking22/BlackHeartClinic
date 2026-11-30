@@ -34,7 +34,8 @@ import java.util.UUID
 object GameStateOperations:
   private val startingCash = BigDecimal(1000)
   private val startingReputation = 60.0
-  private val dailyRentAndUtilities = BigDecimal(100)
+  // 诊所产权已买下，因此这是维持诊所日常运转的生存开销，不再计为房租。
+  private val dailySurvivalCost = BigDecimal(100)
 
   private[game] def start(connection: Connection, playerName: String, replaceGameId: Option[String] = None): IO[GameState] =
     val normalizedName = playerName.trim
@@ -81,6 +82,7 @@ object GameStateOperations:
           reputationHistory <- ReputationTable.findChangesByGameId(connection, normalizedGameId)
           dailyStatements <- DailyStatementTable.findByGameId(connection, normalizedGameId)
           ledgerTransactions <- LedgerTable.findByGameId(connection, normalizedGameId)
+          furnitureBonus <- services.world.utils.FurnitureRules.load(connection, normalizedGameId)
           baseState = fromSessionRecord(record, clinic, inventory)
           currentDayTransactions = ledgerTransactions.filter(_.occurredOn == record.currentDay)
           currentDayCashFlow = CashFlow(
@@ -88,6 +90,7 @@ object GameStateOperations:
             expense = Money.round(currentDayTransactions.filter(item => LedgerTransactionType.expenseTypes.contains(item.transactionType)).map(_.amount).sum)
           )
           state = baseState.copy(
+            furnitureBonus = furnitureBonus,
             finance = baseState.finance.copy(
               cashFlow = Some(currentDayCashFlow),
               dailyStatement = dailyStatements.lastOption.map(_.statement)
@@ -131,7 +134,7 @@ object GameStateOperations:
       case state if state.bankrupt =>
         IO.raiseError(HttpError.Conflict("游戏已经破产，不能继续推进经营日。"))
       case state if !GameClock.hasBusinessEnded(state.currentMinute) =>
-        IO.raiseError(HttpError.Conflict("请在 17:00 营业结束后再进行日结算。"))
+        IO.raiseError(HttpError.Conflict("请在 18:00 营业结束后再进行日结算。"))
       case state =>
         ConsultationTable.findByGameId(connection, state.id).flatMap { consultations =>
           if consultations.exists(_.state == VisitState.InProgress) then
@@ -174,10 +177,10 @@ object GameStateOperations:
     val rentTransaction = LedgerTransaction(
       id = s"ledger-${UUID.randomUUID()}",
       gameId = state.id,
-      transactionType = LedgerTransactionType.RentAndUtilities,
-      amount = dailyRentAndUtilities,
+      transactionType = LedgerTransactionType.SurvivalExpense,
+      amount = dailySurvivalCost,
       occurredOn = state.currentDay,
-      description = "每日房租水电"
+      description = "每日生存开销"
     )
     for
       employees <- StaffTable.findByGameId(connection, state.id)

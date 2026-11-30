@@ -15,6 +15,7 @@ var candidate_valid := false
 var reason := ""
 var map_transform: Transform3D
 var map_size := 24.0
+var item_buttons: Array[Button] = []
 
 func _ready() -> void:
 	world = get_parent()
@@ -28,6 +29,15 @@ func _ready() -> void:
 		var node: Node3D = world.named("Clinic_"+s[0])
 		items.append({"node":node,"label":s[1],"size":s[2],"origin":s[3],"turn":s[4]})
 		apply_item(items.size()-1,s[3],s[4])
+	for spec in JSON.parse_string(FileAccess.get_file_as_string("res://assets/test_furniture/catalog.json")):
+		var node: Node3D = load("res://assets/test_furniture/%s.glb" % spec.id).instantiate()
+		node.name = "Clinic_" + spec.id
+		world.add_child(node)
+		# Collisions follow the visible modules, leaving seat approach space free.
+		for mesh in node.find_children("*", "MeshInstance3D", true, false):
+			mesh.create_convex_collision()
+		items.append({"node":node,"label":spec.label,"size":Vector2(spec.width,spec.depth),"origin":Vector2.ZERO,"turn":0,"stored":true,"decoration":spec.decoration,"reputation":spec.reputation,"price":spec.price})
+		set_stored(items.size()-1, true)
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	panel = PanelContainer.new()
@@ -35,17 +45,29 @@ func _ready() -> void:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(.08,.12,.10,.97)
 	panel.add_theme_stylebox_override("panel",style)
+	layer.layer = 20
 	layer.add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
 	label = Label.new()
 	label.custom_minimum_size.x = 500
 	box.add_child(label)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(500,380)
+	box.add_child(scroll)
+	var list := VBoxContainer.new()
+	scroll.add_child(list)
 	for i in items.size():
 		var b := Button.new()
 		b.text = "%s  占地 %.1f × %.1f 米" % [items[i].label,items[i].size.x,items[i].size.y]
 		b.pressed.connect(func(): select_item(i))
-		box.add_child(b)
+		list.add_child(b)
+		item_buttons.append(b)
+	refresh_buttons()
+	var store_button := Button.new()
+	store_button.text = "收纳选中测试家具（Del）"
+	store_button.pressed.connect(store_selected)
+	box.add_child(store_button)
 	var close := Button.new()
 	close.text = "结束家具摆放（F），返回扩建地图"
 	close.pressed.connect(finish)
@@ -61,11 +83,28 @@ func rect_at(index: int, at: Vector2, rotation: int) -> Rect2:
 
 func apply_item(index: int, at: Vector2, rotation: int) -> void:
 	var item: Dictionary = items[index]
+	set_stored(index, false)
 	item.origin = at
 	item.turn = rotation
 	var center := at+size_at(item,rotation)*.5
 	item.node.global_position = Vector3(center.x,0,center.y)
 	item.node.rotation.y = rotation*PI/2
+
+func serialize_items() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for item in items:
+		result.append({"id":str(item.node.name).replace("Clinic_", ""), "x":item.origin.x, "z":item.origin.y, "turn":item.turn, "stored":item.get("stored",false)})
+	return result
+
+func restore_items(records: Array) -> void:
+	for record in records:
+		for index in items.size():
+			if str(items[index].node.name).replace("Clinic_", "") == str(record.get("id", "")):
+				apply_item(index, Vector2(float(record.get("x", items[index].origin.x)), float(record.get("z", items[index].origin.y))), int(record.get("turn", items[index].turn)))
+				set_stored(index,bool(record.get("stored",false)))
+				break
+
+	refresh_buttons()
 
 func valid(index: int, at: Vector2, rotation: int) -> bool:
 	var rect := rect_at(index,at,rotation)
@@ -76,7 +115,7 @@ func valid(index: int, at: Vector2, rotation: int) -> bool:
 				reason = "占地超出已购买房间"
 				return false
 	for i in items.size():
-		if i != index and rect.intersects(rect_at(i,items[i].origin,items[i].turn)):
+		if i != index and not items[i].get("stored",false) and rect.intersects(rect_at(i,items[i].origin,items[i].turn)):
 			reason = "与其他家具占地重叠"
 			return false
 	if rect.intersects(Rect2(.1,0,2.8,1.4)):
@@ -111,7 +150,7 @@ func valid(index: int, at: Vector2, rotation: int) -> bool:
 func blocks_removal(cell: Vector2i) -> bool:
 	var removed := Rect2(Vector2(cell),Vector2.ONE).grow(.075)
 	for i in items.size():
-		if removed.intersects(rect_at(i,items[i].origin,items[i].turn)): return true
+		if not items[i].get("stored",false) and removed.intersects(rect_at(i,items[i].origin,items[i].turn)): return true
 	return false
 
 func select_item(index: int) -> void:
@@ -119,6 +158,7 @@ func select_item(index: int) -> void:
 	selected = index
 	turn = items[index].turn
 	ghost = items[index].node.duplicate(0)
+	ghost.position = Vector3.ZERO
 	world.add_child(ghost)
 	for body in ghost.find_children("*","PhysicsBody3D",true,false): body.free()
 	ghost.hide()
@@ -201,6 +241,8 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif active and event.physical_keycode == KEY_B:
 			finish()
+		elif active and event.physical_keycode == KEY_DELETE:
+			store_selected()
 		elif active and event.physical_keycode == KEY_R:
 			turn = (turn+1)%4
 			get_viewport().set_input_as_handled()
@@ -214,4 +256,55 @@ func _unhandled_input(event: InputEvent) -> void:
 			apply_item(selected,origin,turn)
 			cancel_preview()
 			label.text = "家具已放置，可继续选择其他家具。"
+			if world.has_method("save_world_state"): world.save_world_state.call_deferred()
+			refresh_buttons()
 		get_viewport().set_input_as_handled()
+
+func set_stored(index: int, stored: bool) -> void:
+	var item: Dictionary = items[index]
+	item.stored = stored
+	item.node.visible = not stored
+	# Park stored bodies outside the playable world; hidden nodes still collide.
+	if stored: item.node.position = Vector3(0,-1000-index*5,0)
+
+func refresh_buttons() -> void:
+	for i in item_buttons.size():
+		var item: Dictionary = items[i]
+		item_buttons[i].text = "%s · %s · %.1f×%.1f m" % [item.label,"仓库" if item.get("stored",false) else "已摆放",item.size.x,item.size.y]
+		item_buttons[i].tooltip_text = "装饰 +%s · 声誉 +%s · 建议售价 ¥%s" % [item.get("decoration",0),item.get("reputation",0),item.get("price",0)]
+
+func store_selected() -> void:
+	if selected < 4:
+		label.text = "请选择测试家具；接诊必需家具暂不收纳。"
+		return
+	set_stored(selected,true)
+	cancel_preview()
+	refresh_buttons()
+	label.text = "已收纳；摆放收益已撤销。"
+	if world.has_method("save_world_state"): world.save_world_state.call_deferred()
+
+func bonuses() -> Dictionary:
+	var counts := {}
+	var decoration := 0.0
+	var reputation := 0.0
+	for item in items:
+		if item.get("stored",false) or not layout_legal(items.find(item)): continue
+		var id := str(item.node.name).replace("Clinic_", "").get_slice("#",0)
+		var count := int(counts.get(id,0))
+		var factor := 1.0 if count == 0 else (0.5 if count == 1 else 0.0)
+		counts[id] = count+1
+		decoration += float(item.get("decoration",0))*factor
+		reputation += float(item.get("reputation",0))*factor
+	return {"decoration":decoration,"reputation":minf(reputation,10.0),"tipMultiplier":1.0+minf(decoration,50.0)/100.0}
+
+func layout_legal(index: int) -> bool:
+	var item: Dictionary = items[index]
+	var rect := rect_at(index,item.origin,item.turn)
+	if rect.intersects(Rect2(.1,0,2.8,1.4)): return false
+	for x in range(roundi(rect.size.x/STEP)):
+		for z in range(roundi(rect.size.y/STEP)):
+			var p: Vector2 = item.origin+Vector2(x+.5,z+.5)*STEP
+			if not world.tiles.has(Vector2i(floori(p.x),floori(p.y))): return false
+	for i in items.size():
+		if i != index and not items[i].get("stored",false) and rect.intersects(rect_at(i,items[i].origin,items[i].turn)): return false
+	return true

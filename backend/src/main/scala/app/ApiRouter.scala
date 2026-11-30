@@ -11,6 +11,7 @@ import services.consultation.routes.ConsultationRoutes
 import services.economy.routes.EconomyRoutes
 import services.event.routes.EventRoutes
 import services.game.routes.GameRoutes
+import services.world.routes.WorldRoutes
 import services.patient.routes.PatientRoutes
 import services.pharmacy.routes.PharmacyRoutes
 import services.reputation.routes.ReputationRoutes
@@ -22,6 +23,7 @@ object ApiRouter:
   private val serviceMessages = List(
     AchievementRoutes.apiMessages,
     GameRoutes.apiMessages,
+    WorldRoutes.apiMessages,
     EconomyRoutes.apiMessages,
     PatientRoutes.apiMessages,
     ConsultationRoutes.apiMessages,

@@ -1,6 +1,7 @@
 extends Node3D
 ## Isolated acceptance scene. Does not touch main.tscn, backend, purchases or saves.
 const ASSETS := "res://assets/neighborhood/"
+const PLAYER_MODEL := preload("res://assets/characters/Male_Casual.glb")
 const OUTPUT := "E:/BlackHeartClinic/Clinic_Project/Neighborhood/"
 const WORLD_LAYER := 1
 const PLAYER_LAYER := 2
@@ -20,6 +21,10 @@ var player: CharacterBody3D
 var capsule: CapsuleShape3D
 var player_shape: CollisionShape3D
 var camera: Camera3D
+var player_visual: Node3D
+var player_animator: AnimationPlayer
+var player_skeleton: Skeleton3D
+var player_locked := false
 var door_leaves: Array[Dictionary] = []
 var door_angle := 0.0
 var door_target := 0.0
@@ -32,6 +37,9 @@ var reset_count := 0
 var clinic_data: Dictionary
 var neighborhood_data: Dictionary
 var pedestrian: Node3D
+var world_environment: WorldEnvironment
+var world_sun: DirectionalLight3D
+var sky_material: ProceduralSkyMaterial
 
 func read_json(file: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(ASSETS + file))
@@ -196,18 +204,35 @@ func _build_player() -> void:
 	player.add_child(player_shape)
 	add_child(player)
 	player.position = SPAWN
+	# 主控使用与街道人物一致的低模人体。第一人称相机不放进头部网格，
+	# 而是置于角色根节点前方，并忽略自身专用渲染层，避免看到模型内部。
+	player_visual = PLAYER_MODEL.instantiate()
+	player_visual.name = "PlayerBody"
+	player_visual.scale = Vector3.ONE * .375
+	# 源角色面向 +Z，而第一人称角色的前方是 -Z。
+	player_visual.rotation.y = PI
+	player.add_child(player_visual)
+	for geometry in player_visual.find_children("*", "GeometryInstance3D", true, false):
+		(geometry as GeometryInstance3D).layers = 1 << 3
+	var players := player_visual.find_children("*", "AnimationPlayer", true, false)
+	var skeletons := player_visual.find_children("*", "Skeleton3D", true, false)
+	if not players.is_empty(): player_animator = players[0]
+	if not skeletons.is_empty(): player_skeleton = skeletons[0]
 	camera = Camera3D.new()
 	camera.name = "FirstPersonCamera"
-	camera.position.y = 1.65
 	camera.fov = 75
 	camera.near = .06
 	camera.far = 250
 	camera.current = true
+	camera.position = Vector3(0, 1.62, -.18)
+	# 第四层只属于本地主控身体；保留身体用于坐姿和未来第三人称，
+	# 但不让第一人称镜头渲染它。
+	camera.cull_mask &= ~(1 << 3)
 	player.add_child(camera)
 
 func _build_lighting() -> void:
 	var settings := read_json("sky_environment.json")
-	var sky_material := ProceduralSkyMaterial.new()
+	sky_material = ProceduralSkyMaterial.new()
 	var c: Array = settings.sky_top_color
 	sky_material.sky_top_color = Color(c[0], c[1], c[2])
 	c = settings.sky_horizon_color
@@ -229,17 +254,17 @@ func _build_lighting() -> void:
 	env.ambient_light_energy = .38
 	env.ambient_light_sky_contribution = 0.0
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	var world := WorldEnvironment.new()
-	world.environment = env
-	add_child(world)
-	var sun := DirectionalLight3D.new()
-	sun.name = "WarmAfternoonSun"
-	sun.rotation_degrees = Vector3(-32, -28, 0)
-	sun.light_color = Color("ffd3a0")
-	sun.light_energy = .45
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 100
-	add_child(sun)
+	world_environment = WorldEnvironment.new()
+	world_environment.environment = env
+	add_child(world_environment)
+	world_sun = DirectionalLight3D.new()
+	world_sun.name = "WarmAfternoonSun"
+	world_sun.rotation_degrees = Vector3(-32, -28, 0)
+	world_sun.light_color = Color("ffd3a0")
+	world_sun.light_energy = .45
+	world_sun.shadow_enabled = true
+	world_sun.directional_shadow_max_distance = 100
+	add_child(world_sun)
 	for x in [-1.5, 1.5]:
 		var light := SpotLight3D.new()
 		light.name = "ClinicCeilingLight"
@@ -255,6 +280,21 @@ func _build_lighting() -> void:
 		light.shadow_enabled = false
 		add_child(light)
 	get_viewport().msaa_3d = Viewport.MSAA_4X
+	set_daylight(9 * 60)
+
+## 06:00 开始天亮，12:00 光照最强，18:00 后进入低饱和夜景。
+func set_daylight(minute: int) -> void:
+	if world_sun == null or world_environment == null: return
+	var progress := clampf((float(minute) - 360.0) / 720.0, 0.0, 1.0)
+	var daylight := sin(progress * PI)
+	world_sun.light_energy = lerpf(.035, .62, daylight)
+	world_sun.light_color = Color("6c7483").lerp(Color("ffe0ad"), daylight)
+	world_sun.rotation_degrees = Vector3(-8.0 - daylight * 54.0, lerpf(75.0, -28.0, progress), 0)
+	var env := world_environment.environment
+	env.ambient_light_energy = lerpf(.10, .40, daylight)
+	env.ambient_light_color = Color("596476").lerp(Color("c1b79e"), daylight)
+	sky_material.sky_top_color = Color("45546b").lerp(Color("90b4cc"), daylight)
+	sky_material.sky_horizon_color = Color("6d7180").lerp(Color("ddd2bc"), daylight)
 
 func _build_hud() -> void:
 	var canvas := CanvasLayer.new()
@@ -297,7 +337,7 @@ func _build_hud() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if auto_qa or preview: return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_SPACE:
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and player.is_on_floor():
+		if not player_locked and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and player.is_on_floor():
 			player.velocity.y = 5.2
 		get_viewport().set_input_as_handled()
 		return
@@ -318,6 +358,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				if pedestrian: pedestrian.cycle_seat()
 
 func reset_player() -> void:
+	player_locked = false
+	player_shape.set_deferred("disabled", false)
 	player.position = SPAWN
 	player.velocity = Vector3.ZERO
 	player.rotation = Vector3.ZERO
@@ -369,6 +411,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			door_blocked = true
 	if auto_qa or preview: return
+	if player_locked:
+		player.velocity = Vector3.ZERO
+		toast_seconds = maxf(0, toast_seconds - delta)
+		return
 	var motion := Vector3.ZERO
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		motion = Vector3(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), 0,

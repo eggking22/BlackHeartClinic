@@ -6,12 +6,13 @@ func check(ok: bool, text: String) -> void:
 	if not ok: failures += 1
 func run() -> void:
 	var scene = load("res://world/clinic_expansion.tscn").instantiate()
+	scene.set_script(load("res://tests/furniture_test_world.gd"))
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	await physics_frame
 	await physics_frame
 	var f = scene.furniture_placement
-	for i in f.items.size():
+	for i in 4:
 		check(f.valid(i,f.items[i].origin,f.items[i].turn),"initial placement "+str(i)+" "+f.reason)
 	check(not f.valid(0,Vector2(3,0),0),"outside room rejected")
 	check(not f.valid(2,Vector2(-1,2.5),0),"furniture overlap rejected")

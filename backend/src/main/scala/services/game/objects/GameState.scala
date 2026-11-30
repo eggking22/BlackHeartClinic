@@ -20,7 +20,8 @@ final case class GameState(
     inventory: Inventory,
     bankrupt: Boolean,
     createdAt: String,
-    updatedAt: String
+    updatedAt: String,
+    furnitureBonus: services.world.utils.FurnitureBonus = services.world.utils.FurnitureBonus()
 )
 
 object GameState:

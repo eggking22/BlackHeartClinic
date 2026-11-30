@@ -35,24 +35,25 @@ final case class ResolveMedicalDisputeAPIMessage(eventId: String, calmingText: S
       game <- GameStateTable.findById(connection, gameId).flatMap(_.fold(IO.raiseError[GameSessionRecord](HttpError.NotFound("未找到存档。")))(IO.pure))
       staff <- StaffTable.findByGameId(connection, gameId)
       assessment <- if timedOut then IO.pure(MedicalDisputeCalmingAssessment(CalmingEffect.Low, "患者没有等到回应，情绪进一步失控。", "timeout")) else EvaluateMedicalDisputeCalmingAPIMessage(event.description, calmingText).plan(connection)
-      result <- resolve(connection, event, game, SecurityCalculator.totalSecurityPower(staff), assessment)
+      bonus <- services.world.utils.FurnitureRules.load(connection, gameId)
+      result <- resolve(connection, event, game, bonus.effectiveReputation(game.reputationScore), SecurityCalculator.totalSecurityPower(staff), assessment)
       _ <- EventTable.update(connection, result.event)
     yield result
 
-  private def resolve(connection: Connection, event: GameEvent, game: GameSessionRecord, securityPower: Int, assessment: MedicalDisputeCalmingAssessment): IO[MedicalDisputeResolution] =
+  private def resolve(connection: Connection, event: GameEvent, game: GameSessionRecord, effectiveReputation: Double, securityPower: Int, assessment: MedicalDisputeCalmingAssessment): IO[MedicalDisputeResolution] =
     val random = new Random()
-    val calmed = random.nextDouble() < calmingProbability(game.reputationScore, assessment.effect)
+    val calmed = random.nextDouble() < calmingProbability(effectiveReputation, assessment.effect)
     if calmed then IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 医闹被成功制止。", 0, BigDecimal(0), false))
     else random.nextDouble() match
       case value if value < 0.60 =>
         ReputationOperations.applySpecialEvent(connection, game.id, -2, "医闹骂街").as(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 患者在门口大声辱骂，诊所声誉下降。", -2, BigDecimal(0), false))
       case value if value < 0.90 =>
-        val loss = if stopped(game.reputationScore, securityPower) then BigDecimal(0) else if reduced(game.reputationScore, securityPower) then BigDecimal(250) else BigDecimal(500)
+        val loss = if stopped(effectiveReputation, securityPower) then BigDecimal(0) else if reduced(effectiveReputation, securityPower) then BigDecimal(250) else BigDecimal(500)
         val message = if loss == 0 then "保安及时制止打砸，诊所没有财产损失。" else if loss == 250 then "保安没能完全阻止打砸，但将财产损失降至 ¥250。" else "患者打砸诊室，造成 ¥500 财产损失。"
         applyLoss(connection, game, loss) *> IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} $message", 0, loss, false))
       case _ =>
-        if stopped(game.reputationScore, securityPower) then IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 保安及时控制住患者，未发生伤人事件。", 0, BigDecimal(0), false))
-        else if reduced(game.reputationScore, securityPower) then IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 保安没能完全阻止冲突，诊所人员受伤但存活。", 0, BigDecimal(0), false))
+        if stopped(effectiveReputation, securityPower) then IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 保安及时控制住患者，未发生伤人事件。", 0, BigDecimal(0), false))
+        else if reduced(effectiveReputation, securityPower) then IO.pure(MedicalDisputeResolution(event.copy(resolved = true), assessment, s"${assessment.patientReply} 保安没能完全阻止冲突，诊所人员受伤但存活。", 0, BigDecimal(0), false))
         else
           val terminal = random.nextDouble() < 0.10
           val updated = if terminal then game.copy(bankrupt = true, updatedAt = OffsetDateTime.now()) else game

@@ -75,3 +75,15 @@ Blender 便携配置依据：https://docs.blender.org/manual/en/latest/advanced/
 2026-11-27：完成谈话对象重构及 Godot 接口适配。后端编译成功，ConsultationRefactorSuite、ConversationRulesSuite、PromptManagerSuite 共 8 项测试通过，覆盖纯谈话字段、派生消息数、零收入重复结算、病例关闭及回访日期读写。Godot 真实 AI 集成测试与 UI 加载测试通过，临时存档已删除。未运行旧项目全量测试。旧数据库列作为兼容存储保留，具体边界见重构说明。
 
 2026-11-27 后续数据库更新：经授权清空迁移版全部 3 个存档，保留 60 个疾病、59 个药品等基础数据；完成 consultations、patient_visits、consultation_outcomes、follow_up_records 物理表拆分，旧兼容列已删除。扩展后的 8 项针对性测试、Godot 非 AI 集成与 UI 测试通过。真实 AI 测试两次遇到话术格式错误/空回复，本阶段完整 AI 流程未通过；临时档已清理。清档前备份保存在 backups/before-physical-split-20261127-163909.dump，D 盘原库未改动。正常启动不会再次清档。
+
+## 2026-12-01 测试家具
+
+已用 Blender 生成 12 件独立、模块化家具：`art/blender/test_furniture/*.blend` 为源文件，`Collection.blend` / `Collection.png` 为总览，`godot/assets/test_furniture/*.glb` 为游戏资源，`catalog.json` 保存尺寸、面积、装饰、声誉、建议售价及座位数。运行 `tools/build_test_furniture.py` 可重新生成此批资源（会覆盖此目录下的生成资源）。本次使用本机 Blender 5.3；模型不依赖外部贴图。
+
+进入 3D 诊所后按 F 打开家具列表。测试家具各一件免费进入仓库，不占用初始 24 m² 房间；旧存档缺少这些家具时同样补齐到仓库。选择家具后移动鼠标预览、R 旋转 90°、左键确认、Esc 取消，选中后按 Del 或点击收纳按钮。再次选择已摆家具即可移动。原有四件接诊必需家具维持现有摆放，不开放收纳。大组合按一个单位占地，使用空间包含在声明占地内，16 个 `SeatAnchor_*` 节点供后续排队患者使用，本次不自动安排患者坐到新座位。
+
+后端根据合法占地、入口避让及重叠检查计算收益：同类有效摆放第一件 100%、第二件 50%、其后 0%；装饰每点增加原有小费 1%，最多 50%，零小费仍为零；家具声誉最多 +10，最终声誉最多 100。家具收益是派生值，永久声誉单独保留，收纳撤销收益。小费以原小费先保留两位小数再应用倍率。家具声誉用于当前患者生成和医闹概率计算；HUD 分别展示装饰度、小费倍率、家具声誉与有效总声誉。建议售价暂作为目录信息，本次没有增加买卖接口。
+
+仓库状态随世界存档保存；旧家具记录缺少 `stored` 字段时按已摆放读取。连续操作遇到进行中的保存会再排一次保存，避免最后一次收纳被跳过。未手工批量改写现有存档。
+
+验证：Blender 构建检查 12 件模型全部位于声明占地内；Godot `test_furniture.gd` 和 `placement_qa.gd` 通过（测试场景禁用玩家存档读写）；Scala `FurnitureRulesSuite`、`FurniturePersistenceSuite`、`ConsultationRefactorSuite` 共 8 项通过。数据库验证明确使用 E 盘 55432 端口，临时数据在事务结束时回滚，覆盖真实小费入账、重复结算及摆放/收纳不增加永久声誉。

@@ -24,8 +24,10 @@ final case class GeneratePatientAPIMessage(gameId: String) extends APIMessage[Pa
           if GameClock.hasBusinessEnded(game.currentMinute) then
             IO.raiseError(HttpError.Conflict("今日营业已经结束，不能再生成新患者。"))
           else
-            val patient = PatientGenerator.generate(game.dayStartingReputation)
-            PatientTable.create(connection, normalizedGameId, patient).map(_ => patient)
+            services.world.utils.FurnitureRules.load(connection, normalizedGameId).flatMap { bonus =>
+              val patient = PatientGenerator.generate(bonus.effectiveReputation(game.dayStartingReputation))
+              PatientTable.create(connection, normalizedGameId, patient).map(_ => patient)
+            }
         case None => IO.raiseError(HttpError.NotFound(s"未找到游戏：$normalizedGameId"))
       }
 

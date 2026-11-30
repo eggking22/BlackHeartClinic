@@ -9,6 +9,7 @@ import services.consultation.tables.{CaseSymptomTableInitializer, ConsultationTa
 import services.economy.tables.{DailyStatementTableInitializer, LedgerTableInitializer}
 import services.event.tables.EventTableInitializer
 import services.game.tables.GameStateTableInitializer
+import services.world.tables.WorldStateTableInitializer
 import services.patient.tables.PatientTableInitializer
 import services.pharmacy.api.InitializeMedicalCatalogAPIMessage
 import services.pharmacy.tables.{DiseaseMedicineTableInitializer, DiseaseSymptomTableInitializer, DiseaseTableInitializer, InventoryTableInitializer, MedicinePriceTableInitializer, MedicineTableInitializer, SymptomTableInitializer}
@@ -20,6 +21,7 @@ object DatabaseSchemaInitializer:
   def initialize(connection: Connection): IO[Unit] =
     List(
       GameStateTableInitializer.initialize(connection),
+      WorldStateTableInitializer.initialize(connection),
       AchievementTableInitializer.initialize(connection),
       LedgerTableInitializer.initialize(connection),
       MedicineTableInitializer.initialize(connection),

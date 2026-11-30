@@ -65,7 +65,8 @@ object ConsultationSettlement:
       )
       (reputationDelta, reputationReason) = ReputationOperations.departureDelta(effectivePrescriptions.nonEmpty, analyses.lastOption.map(_.attitude))
       medicineIncome = Money.round(effectivePrescriptions.map(item => item.medicine.price.salePrice * item.quantity).sum)
-      tip = Money.round(medicineIncome * tipRate(analyses.lastOption.map(_.attitude)))
+      furnitureBonus <- services.world.utils.FurnitureRules.load(connection, gameId)
+      tip = furnitureBonus.tip(Money.round(medicineIncome * tipRate(analyses.lastOption.map(_.attitude))))
       cashChange = Money.round(medicineIncome + tip)
       employees <- StaffTable.findByGameId(connection, gameId)
       hasNurse = effectivePrescriptions.nonEmpty && employees.exists(employee => employee.active && employee.role == StaffRole.Nurse)
@@ -89,7 +90,7 @@ object ConsultationSettlement:
       ))
       _ <- PatientCaseTable.updateStatus(connection, consultation.caseId, services.consultation.objects.CaseStatus.Completed)
       testRandom = MedicalDisputeTestScenario.randomOverrideFor(game.playerName)
-      generated = testRandom.fold(MedicalDisputeCalculator.tryCreate(consultation.id, patient, patientCase, effectivePrescriptions, game.reputationScore, analyses.lastOption.map(_.attitude)))(random => MedicalDisputeCalculator.tryCreate(consultation.id, patient, patientCase, effectivePrescriptions, game.reputationScore, analyses.lastOption.map(_.attitude), random))
+      generated = testRandom.fold(MedicalDisputeCalculator.tryCreate(consultation.id, patient, patientCase, effectivePrescriptions, furnitureBonus.effectiveReputation(game.reputationScore), analyses.lastOption.map(_.attitude)))(random => MedicalDisputeCalculator.tryCreate(consultation.id, patient, patientCase, effectivePrescriptions, furnitureBonus.effectiveReputation(game.reputationScore), analyses.lastOption.map(_.attitude), random))
       dispute <- generated match
         case None => IO.pure(None)
         case Some(value) =>
