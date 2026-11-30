@@ -27,16 +27,17 @@ object ClinicWorldOperations:
   // 客户端只能写回视觉状态；地块集合必须保持与后端一致，防止绕过购买扣费。
   def save(connection: Connection, gameId: String, submitted: ClinicWorldState): IO[ClinicWorldState] =
     for
-      _ <- requireGame(connection, gameId)
+      _ <- lockGame(connection, gameId)
       existing <- stateOrInitial(connection, gameId)
       _ <- if sameLayout(existing, submitted) then IO.unit else IO.raiseError(HttpError.Conflict("地块布局只能通过购买或撤销接口变更。"))
-      normalized <- normalize(submitted.copy(tiles = existing.tiles, history = existing.history))
+      _ <- if submitted.furniture.filter(i => FurnitureRules.catalog.contains(FurnitureRules.kind(i))).forall(i => existing.furniture.exists(_.id == i.id)) then IO.unit else IO.raiseError(HttpError.Conflict("家具所有权只能通过商店购买变更，请刷新仓库。"))
+      normalized <- normalize(submitted.copy(tiles = existing.tiles, history = existing.history, furniture = submitted.furniture ++ existing.furniture.filterNot(i => submitted.furniture.exists(_.id == i.id))))
       _ <- WorldStateTable.save(connection, gameId, normalized)
     yield normalized
 
   def purchase(connection: Connection, gameId: String, cell: WorldCell): IO[WorldPurchaseResult] =
     for
-      game <- requireGame(connection, gameId)
+      game <- lockGame(connection, gameId)
       state <- stateOrInitial(connection, gameId)
       _ <- if canAdd(state.tiles.toSet, cell) then IO.unit else IO.raiseError(HttpError.Conflict("位置不合法：只能购买与诊所相邻的东、西或南侧地块。"))
       cost = BigDecimal((state.history.size + 1) * 100)
@@ -52,7 +53,7 @@ object ClinicWorldOperations:
   // 撤销只允许最后购买的地块，且按原价格全额退回，保持玩家操作可逆。
   def undo(connection: Connection, gameId: String): IO[WorldPurchaseResult] =
     for
-      game <- requireGame(connection, gameId)
+      game <- lockGame(connection, gameId)
       state <- stateOrInitial(connection, gameId)
       cell <- state.history.lastOption.fold[IO[WorldCell]](IO.raiseError(HttpError.Conflict("没有可撤销的扩建。")))(IO.pure)
       _ <- if state.furniture.exists(i => !i.stored && FurnitureRules.spec(i).nonEmpty && !FurnitureRules.legal(i, state.copy(tiles = state.tiles.filterNot(_ == cell)))) then IO.raiseError(HttpError.Conflict("请先收纳该地块上的家具。")) else IO.unit
@@ -83,10 +84,10 @@ object ClinicWorldOperations:
 
   private def stateOrInitial(connection: Connection, gameId: String): IO[ClinicWorldState] =
     WorldStateTable.find(connection, gameId).flatMap {
-      case Some(value) => IO.pure(value)
+      case Some(value) => IO.pure(FurnitureRules.grantTestStock(value))
       case None =>
         // LoadClinicWorld is a read-only API. Persist only on an explicit write.
-        IO.pure(ClinicWorldState.initial(Instant.now().toString))
+        IO.pure(FurnitureRules.grantTestStock(ClinicWorldState.initial(Instant.now().toString)))
     }
 
   private def sameLayout(left: ClinicWorldState, right: ClinicWorldState): Boolean =
@@ -101,3 +102,28 @@ object ClinicWorldOperations:
     else if state.patients.count(_.stage == "seated") > 1 || state.patients.count(_.stage == "queue") > 5 || state.patients.exists(item => !allowedStages.contains(item.stage)) then
       IO.raiseError(HttpError.BadRequest("患者队列数据不合法。"))
     else IO.pure(state.copy(savedAt = Instant.now().toString))
+
+  private def lockGame(connection: Connection, gameId: String) =
+    services.system.database.JdbcSupport.queryOne(connection, "select id from game_sessions where id = ? for update")(_.setString(1,gameId.trim))(_.getString(1)).flatMap(_ => requireGame(connection,gameId))
+
+  def purchaseFurniture(connection: Connection, gameId: String, productId: String, requestId: String): IO[WorldPurchaseResult] =
+    for
+      _ <- if requestId.matches("[a-zA-Z0-9-]{8,80}") then IO.unit else IO.raiseError(HttpError.BadRequest("购买请求标识不合法。"))
+      product <- FurnitureRules.products.find(_.id == productId).fold[IO[FurnitureProduct]](IO.raiseError(HttpError.BadRequest("家具不存在。")))(IO.pure)
+      game <- lockGame(connection,gameId)
+      state <- stateOrInitial(connection,gameId)
+      instanceId = productId + "#" + requestId
+      existing = state.furniture.exists(_.id == instanceId)
+      result <- if existing then IO.pure(WorldPurchaseResult(game.cash,BigDecimal(0),state)) else
+        val cost = BigDecimal(product.price)
+        if game.cash < cost then IO.raiseError(HttpError.Conflict("资金不足，无法购买家具。"))
+        else
+          val now = Instant.now().toString
+          val next = state.copy(furniture=state.furniture :+ WorldFurniture(instanceId,0,0,0,true), savedAt=now)
+          val updated = game.copy(cash=Money.round(game.cash-cost),updatedAt=java.time.OffsetDateTime.parse(now))
+          for
+            _ <- GameStateTable.update(connection,updated)
+            _ <- LedgerTable.append(connection, LedgerTransaction("ledger-"+UUID.randomUUID(),gameId,"furniture-purchase",cost,game.currentDay,"购买家具："+product.label))
+            _ <- WorldStateTable.save(connection,gameId,next)
+          yield WorldPurchaseResult(updated.cash,cost,next)
+    yield result

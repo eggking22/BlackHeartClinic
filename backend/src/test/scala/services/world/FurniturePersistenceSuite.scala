@@ -24,7 +24,7 @@ class FurniturePersistenceSuite extends CatsEffectSuite:
           _ <- DatabaseSchemaInitializer.initialize(c)
           game <- StartGameAPIMessage("家具事务测试").plan(c)
           world <- ClinicWorldOperations.load(c,game.id)
-          placed = world.copy(furniture=List(WorldFurniture("ReadingStand",1,2,0)))
+          placed = world.copy(furniture=world.furniture.map(i => if i.id == "ReadingStand" then i.copy(x=1,z=2,stored=false) else i))
           _ <- ClinicWorldOperations.save(c,game.id,placed)
           bonus <- FurnitureRules.load(c,game.id)
           _ = assertEquals(bonus,FurnitureBonus(2,.5))
@@ -61,4 +61,3 @@ class FurniturePersistenceSuite extends CatsEffectSuite:
       }
     }
   }
-

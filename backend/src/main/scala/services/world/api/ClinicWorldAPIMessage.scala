@@ -33,3 +33,13 @@ final case class AdvanceWorldTimeAPIMessage(gameId: String, minutes: Int) extend
   def plan(connection: Connection): IO[WorldClockState] = ClinicWorldOperations.advanceTime(connection, gameId, minutes)
 object AdvanceWorldTimeAPIMessage:
   given Codec.AsObject[AdvanceWorldTimeAPIMessage] = deriveCodec
+
+final case class GetFurnitureCatalogAPIMessage() extends APIMessage[List[FurnitureProduct]]:
+  def plan(connection: Connection): IO[List[FurnitureProduct]] = IO.pure(services.world.utils.FurnitureRules.products)
+object GetFurnitureCatalogAPIMessage:
+  given Codec.AsObject[GetFurnitureCatalogAPIMessage] = deriveCodec
+
+final case class PurchaseFurnitureAPIMessage(gameId: String, productId: String, requestId: String) extends APIMessage[WorldPurchaseResult]:
+  def plan(connection: Connection): IO[WorldPurchaseResult] = ClinicWorldOperations.purchaseFurniture(connection,gameId,productId,requestId)
+object PurchaseFurnitureAPIMessage:
+  given Codec.AsObject[PurchaseFurnitureAPIMessage] = deriveCodec

@@ -13,4 +13,4 @@ object LedgerTransactionType:
   val FacilityExpansionRefund = "facility-expansion-refund"
 
   val incomeTypes: Set[String] = Set(MedicineSale, PatientTip, FacilityExpansionRefund)
-  val expenseTypes: Set[String] = Set(MedicinePurchase, RentAndUtilities, SurvivalExpense, StaffSalary, FacilityExpansion)
+  val expenseTypes: Set[String] = Set("furniture-purchase", MedicinePurchase, RentAndUtilities, SurvivalExpense, StaffSalary, FacilityExpansion)

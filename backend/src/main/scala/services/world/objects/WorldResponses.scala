@@ -10,3 +10,7 @@ object WorldPurchaseResult:
 final case class WorldClockState(day: Int, minute: Int)
 object WorldClockState:
   given Codec.AsObject[WorldClockState] = deriveCodec
+
+final case class FurnitureProduct(id: String, label: String, width: Double, depth: Double, decoration: Double, reputation: Double, price: Int)
+object FurnitureProduct:
+  given Codec.AsObject[FurnitureProduct] = deriveCodec

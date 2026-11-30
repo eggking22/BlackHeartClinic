@@ -50,3 +50,20 @@ object FurnitureRules:
     FurnitureBonus(values.map(_.decoration).sum,values.map(_.reputation).sum.min(10))
   def load(connection: Connection, gameId: String): IO[FurnitureBonus] =
     WorldStateTable.find(connection,gameId).map(_.map(calculate).getOrElse(FurnitureBonus()))
+
+  val products: List[FurnitureProduct] = List(
+    FurnitureProduct("TerracottaPlant","陶土盆栽",1,1,2,0,100),
+    FurnitureProduct("ReadingStand","立式阅读架",1,1,2,0.5,180),
+    FurnitureProduct("WaitingPair","双人候诊椅",1.5,1,3,0.5,250),
+    FurnitureProduct("WaterStation","饮水台",1,1.5,2,1,350),
+    FurnitureProduct("WaitingBench","三人候诊长椅",2,1,4,1,400),
+    FurnitureProduct("WoodDisplay","木质展示柜",2,1,5,0,450),
+    FurnitureProduct("PlantTrough","大型绿植花槽",2,1.5,7,0,600),
+    FurnitureProduct("Aquarium","复古水族柜",2,2,9,0,900),
+    FurnitureProduct("KidsReading","儿童阅读角",2,2.5,6,2,1000),
+    FurnitureProduct("SofaSet","舒适候诊沙发组",3,2,10,1.5,1200),
+    FurnitureProduct("HealthReading","社区健康阅读区",4,2,10,3,1600),
+    FurnitureProduct("GreenLounge","室内绿植休息区",4,2.5,15,2,2000)
+  )
+  def grantTestStock(state: ClinicWorldState): ClinicWorldState =
+    state.copy(furniture = state.furniture ++ products.filterNot(p => state.furniture.exists(_.id == p.id)).map(p => WorldFurniture(p.id,0,0,0,true)))
